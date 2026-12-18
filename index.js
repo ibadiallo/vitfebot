@@ -86,6 +86,9 @@ const MSG = {
     btn_location: `📍 Partager ma position`,
     ask_location: `📍 *{category}*\n\nPartagez votre position pour que le prestataire vous trouve facilement.\n\nAppuyez sur le bouton ci-dessous, ou tapez votre adresse.`,
     ask_landmark: `✅ Position reçue.\n\nAjoutez un repère pour aider le prestataire (ex: derrière l'école, près de la mosquée).`,
+    ask_quartier: `📍 *{category}*\n\nDans quel *quartier* êtes-vous?\nChoisissez dans la liste ci-dessous.`,
+    ask_quartier_other: `Écrivez le nom de votre quartier.`,
+    btn_other_quartier: `Autre quartier`,
     ask_location_provider: `📍 Partagez votre position de travail (votre atelier ou votre quartier) pour recevoir les demandes proches de vous.\n\nTapez *IGNORER* pour passer.`,
     location_saved: `✅ Position enregistrée.`,
     location_skipped: `👍 Pas de souci. Vous pourrez l'ajouter plus tard avec /position.`,
@@ -146,6 +149,9 @@ const MSG = {
     btn_location: `📍 Share my location`,
     ask_location: `📍 *{category}*\n\nShare your location so the provider can find you easily.\n\nTap the button below, or type your address.`,
     ask_landmark: `✅ Location received.\n\nAdd a landmark to help the provider (ex: behind the school, near the mosque).`,
+    ask_quartier: `📍 *{category}*\n\nWhich *area* are you in?\nPick from the list below.`,
+    ask_quartier_other: `Type the name of your area.`,
+    btn_other_quartier: `Other area`,
     ask_location_provider: `📍 Share your work location (your workshop or your neighbourhood) to receive requests close to you.\n\nType *SKIP* to continue.`,
     location_saved: `✅ Location saved.`,
     location_skipped: `👍 No problem. You can add it later with /position.`,
@@ -217,6 +223,27 @@ function getCategoryName(num, lang = 'fr') {
 
 // Telegram: native "share location" button.
 // WhatsApp: send an interactive location_request_message, or a text asking the user to tap + then Location.
+const QUARTIERS = [
+  'Plateau', 'Médina', 'Gueule Tapée', 'Fass', 'Colobane', 'Fann',
+  'Point E', 'Amitié', 'Mermoz', 'Sacré-Cœur', 'Liberté', 'Sicap Baobab',
+  'Dieuppeul', 'Derklé', 'HLM', 'Grand Dakar', 'Grand Yoff', 'Parcelles Assainies',
+  'Patte d\'Oie', 'Ouakam', 'Ngor', 'Almadies', 'Yoff', 'Cambérène',
+  'Hann', 'Bel-Air', 'Castors', 'Biscuiterie', 'Bopp', 'Ouest Foire',
+  'Pikine', 'Thiaroye', 'Guédiawaye', 'Keur Massar', 'Rufisque', 'Diamniadio'
+];
+
+function quartierKeyboard(lang) {
+  const rows = [];
+  for (let i = 0; i < QUARTIERS.length; i += 3) rows.push(QUARTIERS.slice(i, i + 3).map(q => ({ text: q })));
+  rows.push([{ text: t(lang, 'btn_other_quartier') }]);
+  return { reply_markup: { keyboard: rows, resize_keyboard: true, one_time_keyboard: true }, parse_mode: 'Markdown' };
+}
+
+// Combine the chosen quartier with what the customer typed (landmark / address)
+function fullAddress(data, text) {
+  return data && data.quartier ? `${data.quartier}, ${text}` : text;
+}
+
 function askForLocation(chatId, text, lang) {
   return bot.sendMessage(chatId, text, {
     parse_mode: 'Markdown',
@@ -611,21 +638,38 @@ bot.on('message', async (msg) => {
       if (CATEGORIES_FR[text]) {
         const categoryFR = CATEGORIES_FR[text]; // always store French in DB
         const categoryDisplay = getCategoryName(text, lang); // show in user's language
-        await setSession(chatId, 'get_location', { category: categoryFR }, lang);
-        await askForLocation(chatId, t(lang, 'ask_location', { category: categoryDisplay }), lang);
+        await setSession(chatId, 'get_quartier', { category: categoryFR, categoryDisplay }, lang);
+        await bot.sendMessage(chatId, t(lang, 'ask_quartier', { category: categoryDisplay }), quartierKeyboard(lang));
       } else {
         bot.sendMessage(chatId, t(lang, 'invalid_category'));
       }
       break;
 
+    case 'get_quartier':
+      if (text === t(lang, 'btn_other_quartier')) {
+        await setSession(chatId, 'get_quartier_other', session.data, lang);
+        bot.sendMessage(chatId, t(lang, 'ask_quartier_other'), REMOVE_KEYBOARD);
+      } else if (QUARTIERS.includes(text)) {
+        await setSession(chatId, 'get_location', { ...session.data, quartier: text }, lang);
+        await askForLocation(chatId, t(lang, 'ask_location', { category: session.data.categoryDisplay || session.data.category }), lang);
+      } else {
+        bot.sendMessage(chatId, t(lang, 'ask_quartier', { category: session.data.categoryDisplay || session.data.category }), quartierKeyboard(lang));
+      }
+      break;
+
+    case 'get_quartier_other':
+      await setSession(chatId, 'get_location', { ...session.data, quartier: text.slice(0, 60) }, lang);
+      await askForLocation(chatId, t(lang, 'ask_location', { category: session.data.categoryDisplay || session.data.category }), lang);
+      break;
+
     case 'get_location':
       // User typed an address instead of sharing a pin
-      await setSession(chatId, 'get_description', { ...session.data, address: text }, lang);
+      await setSession(chatId, 'get_description', { ...session.data, address: fullAddress(session.data, text) }, lang);
       bot.sendMessage(chatId, t(lang, 'ask_description'), REMOVE_KEYBOARD);
       break;
 
     case 'get_address':
-      await setSession(chatId, 'get_description', { ...session.data, address: text }, lang);
+      await setSession(chatId, 'get_description', { ...session.data, address: fullAddress(session.data, text) }, lang);
       bot.sendMessage(chatId, t(lang, 'ask_description'), { parse_mode: 'Markdown' });
       break;
 
