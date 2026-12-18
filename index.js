@@ -26,7 +26,7 @@ process.on('SIGINT', () => {
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
 const app = express();
 
-app.get('/', (req, res) => res.send('Vitfe bot is running! 🚀'));
+app.get('/', (req, res) => res.send('Kife bot is running! 🚀'));
 app.listen(process.env.PORT || 3000);
 
 // ─────────────────────────────────────────
@@ -35,8 +35,8 @@ app.listen(process.env.PORT || 3000);
 
 const MSG = {
   fr: {
-    welcome_lang: `👋 *Bienvenue sur Vitfe!*\n\nChoisissez votre langue / Choose your language:\n\n1️⃣ Français\n2️⃣ English`,
-    main_menu: `👋 *Bienvenue sur Vitfe!*\n\nVitfe connecte instantanément les clients aux meilleurs prestataires de services à Dakar.\n\nQue souhaitez-vous faire?\n\n1️⃣ J'ai besoin d'un service\n2️⃣ Je suis prestataire\n\nRépondez avec le numéro de votre choix.`,
+    welcome_lang: `👋 *Bienvenue sur Kife!*\n\nChoisissez votre langue / Choose your language:\n\n1️⃣ Français\n2️⃣ English`,
+    main_menu: `👋 *Bienvenue sur Kife!*\n\nKife connecte instantanément les clients aux meilleurs prestataires de services à Dakar.\n\nQue souhaitez-vous faire?\n\n1️⃣ J'ai besoin d'un service\n2️⃣ Je suis prestataire\n\nRépondez avec le numéro de votre choix.`,
     pick_category: `🔍 *Quel service recherchez-vous?*\n\n{categories}\n\nRépondez avec le numéro.`,
     ask_address: `📍 *{category}*\n\nQuelle est votre adresse à Dakar?\n(Ex: Plateau, Rue 10, près du marché)`,
     ask_description: `💬 Décrivez brièvement votre problème:\n(Ex: "Mon frigo ne refroidit plus depuis hier")`,
@@ -44,49 +44,59 @@ const MSG = {
     no_provider: `😔 *Aucun prestataire disponible pour le moment.*\n\nRéessayez dans 1 heure ou contactez-nous:\n📞 *+221777527465*\n\nTapez /start pour une nouvelle demande.`,
     request_sent: `✅ *Demande envoyée!*\n\nNous avons notifié *{count} prestataire(s)* disponible(s).\nVous serez contacté(e) très bientôt.\n\n⏱️ Si personne ne répond dans 5 minutes, nous vous préviendrons.\n\n📞 Support: +221777527465`,
     timeout: `😔 *Aucun prestataire disponible pour le moment.*\n\nTous nos prestataires sont occupés. Réessayez dans 1 heure ou contactez-nous:\n📞 *+221777527465*\n\nTapez /start pour une nouvelle demande.`,
-    provider_notify: `🔔 *Nouvelle demande Vitfe!*\n\n📋 Service: {category}\n📍 Adresse: {address}\n💬 Détails: {description}\n\nVoulez-vous accepter cette demande?\nRépondez *OUI_{id}* pour accepter\nRépondez *NON_{id}* pour décliner`,
+    provider_notify: `🔔 *Nouvelle demande Kife!*\n\n📋 Service: {category}\n📍 Adresse: {address}\n{distance_line}💬 Détails: {description}\n\nVoulez-vous accepter cette demande?\nRépondez *OUI_{id}* pour accepter\nRépondez *NON_{id}* pour décliner`,
     provider_accepted_notify: `✅ *Bonne nouvelle!*\n\n{name} a accepté votre demande!\n📞 Contact: {phone}\n⭐ Note: {rating}\n\nIl/elle arrive bientôt. Bonne chance! 🙏`,
-    provider_accepted: `✅ *Demande acceptée!*\n\n📞 Contactez le client: {phone}\n📍 Adresse: {address}\n\nUne fois le travail terminé, tapez:\n*TERMINE_{id}*`,
+    provider_accepted: `✅ *Demande acceptée!*\n\n📞 Contactez le client: {phone}\n📍 Adresse: {address}\n{map_line}\nUne fois le travail terminé, tapez:\n*TERMINE_{id}*`,
     already_taken: `❌ *Désolé, cette demande a déjà été acceptée par un autre prestataire.*\n\nVous recevrez la prochaine! 💪`,
     declined: `👍 Demande déclinée. Vous recevrez la prochaine.`,
     job_done: `✅ Parfait! Travail marqué comme terminé. Vous êtes de nouveau disponible.`,
     rate_provider: `🌟 *Évaluez votre prestataire*\n\nComment était votre expérience avec {name}?\n\n1️⃣ ⭐ Très mauvais\n2️⃣ ⭐⭐ Mauvais\n3️⃣ ⭐⭐⭐ Correct\n4️⃣ ⭐⭐⭐⭐ Bien\n5️⃣ ⭐⭐⭐⭐⭐ Excellent`,
     rate_invalid: `Veuillez répondre avec un chiffre entre 1 et 5.`,
     ask_comment: `Voulez-vous laisser un commentaire? (Tapez votre commentaire ou *IGNORER*)`,
-    rating_thanks: `⭐ *Merci pour votre avis!*\n\nVotre évaluation aide la communauté Vitfe.\n\nTapez /start pour une nouvelle demande.`,
-    provider_space: `👷 *Espace Prestataire Vitfe*\n\nÊtes-vous déjà inscrit sur vitfe.vercel.app?\n\n1️⃣ Oui, j'ai déjà un compte\n2️⃣ Non, je veux m'inscrire`,
+    rating_thanks: `⭐ *Merci pour votre avis!*\n\nVotre évaluation aide la communauté Kife.\n\nTapez /start pour une nouvelle demande.`,
+    provider_space: `👷 *Espace Prestataire Kife*\n\nÊtes-vous déjà inscrit sur vitfe.vercel.app?\n\n1️⃣ Oui, j'ai déjà un compte\n2️⃣ Non, je veux m'inscrire`,
     ask_phone_link: `📱 Entrez le numéro WhatsApp utilisé lors de votre inscription:\n(Ex: +221771234567)`,
     account_not_found: `❌ Aucun compte trouvé avec ce numéro.\n\nVérifiez le numéro ou tapez /start pour vous inscrire.`,
     account_linked: `✅ *Compte lié avec succès!*\n\nBienvenue {name}! 🎉\n\n{verified}\n\n*Commandes utiles:*\n/dispo — Activer/désactiver disponibilité\n/stats — Voir vos statistiques\n/aide — Aide`,
     verified_yes: `✅ Votre compte est vérifié. Vous recevrez les demandes de clients!`,
     verified_no: `⏳ Votre CNI est en cours de vérification.\nEnvoyez votre CNI à +221777527465 sur WhatsApp si ce n'est pas encore fait.`,
-    register_start: `👷 *Inscription prestataire Vitfe*\n\nPour commencer, quel est votre *prénom*?`,
+    register_start: `👷 *Inscription prestataire Kife*\n\nPour commencer, quel est votre *prénom*?`,
     ask_lastname: `Votre *nom de famille*?`,
     ask_phone: `Votre *numéro WhatsApp*? (Ex: +221771234567)`,
     ask_job: `Votre *métier*?\n\n{categories}\n\nRépondez avec le numéro.`,
     ask_address_provider: `Votre *adresse* à Dakar?`,
-    ask_password: `Créez un *mot de passe* pour votre tableau de bord Vitfe.\n(Minimum 6 caractères)`,
+    ask_password: `Créez un *mot de passe* pour votre tableau de bord Kife.\n(Minimum 6 caractères)`,
     password_short: `❌ Mot de passe trop court. Minimum 6 caractères.`,
-    already_registered: `❌ Ce numéro est déjà enregistré sur Vitfe.`,
+    already_registered: `❌ Ce numéro est déjà enregistré sur Kife.`,
     register_error: `❌ Erreur lors de l'inscription. Réessayez avec /start.`,
-    register_success: `🎉 *Bienvenue sur Vitfe, {name}!*\n\n✅ Votre compte a été créé.\n⏳ En attente de vérification CNI.\n\n*Prochaine étape:*\nEnvoyez une photo de votre CNI recto-verso à:\n📞 +221777527465 sur WhatsApp\n\nUne fois vérifié, vous recevrez les demandes de clients!\n\n*Commandes utiles:*\n/dispo — Activer/désactiver disponibilité\n/stats — Voir vos statistiques\n/aide — Aide`,
+    register_success: `🎉 *Bienvenue sur Kife, {name}!*\n\n✅ Votre compte a été créé.\n⏳ En attente de vérification CNI.\n\n*Prochaine étape:*\nEnvoyez une photo de votre CNI recto-verso à:\n📞 +221777527465 sur WhatsApp\n\nUne fois vérifié, vous recevrez les demandes de clients!\n\n*Commandes utiles:*\n/dispo — Activer/désactiver disponibilité\n/stats — Voir vos statistiques\n/aide — Aide`,
     not_provider: `❌ Vous n'êtes pas enregistré comme prestataire. Tapez /start pour commencer.`,
     now_available: `✅ Vous êtes maintenant *disponible*. Vous recevrez les nouvelles demandes.`,
     now_unavailable: `⏸️ Vous êtes maintenant *indisponible*. Vous ne recevrez pas de demandes.`,
-    stats: `📊 *Vos statistiques Vitfe*\n\n👤 {name}\n🔧 {category}\n📍 {city}\n🟢 Disponible: {available}\n✅ Vérifié: {verified}\n\n📈 *Ce mois-ci:*\n🔔 Demandes reçues: {requests}\n✅ Acceptées: {accepted}\n⭐ Note moyenne: {rating}\n🗳️ Nombre d'avis: {total_ratings}`,
+    stats: `📊 *Vos statistiques Kife*\n\n👤 {name}\n🔧 {category}\n📍 {city}\n🟢 Disponible: {available}\n✅ Vérifié: {verified}\n\n📈 *Ce mois-ci:*\n🔔 Demandes reçues: {requests}\n✅ Acceptées: {accepted}\n⭐ Note moyenne: {rating}\n🗳️ Nombre d'avis: {total_ratings}`,
     stats_reviews: `\n\n⭐ *Derniers avis:*\n{reviews}`,
     yes_label: `Oui`,
     no_label: `Non`,
-    help: `ℹ️ *Commandes Vitfe:*\n\n/start — Recommencer\n/dispo — Activer/désactiver disponibilité (prestataires)\n/stats — Voir vos statistiques (prestataires)\n/aide — Afficher cette aide\n\n📞 *Support:* +221777527465`,
+    help: `ℹ️ *Commandes Kife:*\n\n/start — Recommencer\n/dispo — Activer/désactiver disponibilité (prestataires)\n/stats — Voir vos statistiques (prestataires)\n/position — Mettre à jour votre position (prestataires)\n/aide — Afficher cette aide\n\n📞 *Support:* +221777527465`,
     invalid_choice: `Veuillez répondre avec *1* ou *2*.`,
     invalid_category: `Veuillez choisir un numéro valide.`,
     fallback: `👋 Tapez /start pour commencer.\n\nBesoin d'aide? Contactez-nous:\n📞 +221777527465`,
-    checkin: `👋 *Bonjour {name}!*\n\nÊtes-vous toujours disponible pour des missions ce mois-ci?\n\nRépondez *OUI* pour rester visible dans les résultats Vitfe.\n\n⏱️ Sans réponse sous 48h, votre profil sera temporairement masqué jusqu'à votre prochaine confirmation.`,
-    checkin_confirmed: `✅ *Merci!* Vous restez visible dans les résultats Vitfe ce mois-ci. 🙌`,
+    checkin: `👋 *Bonjour {name}!*\n\nÊtes-vous toujours disponible pour des missions ce mois-ci?\n\nRépondez *OUI* pour rester visible dans les résultats Kife.\n\n⏱️ Sans réponse sous 48h, votre profil sera temporairement masqué jusqu'à votre prochaine confirmation.`,
+    checkin_confirmed: `✅ *Merci!* Vous restez visible dans les résultats Kife ce mois-ci. 🙌`,
+    btn_location: `📍 Partager ma position`,
+    ask_location: `📍 *{category}*\n\nPartagez votre position pour que le prestataire vous trouve facilement.\n\nAppuyez sur le bouton ci-dessous, ou tapez votre adresse.`,
+    ask_landmark: `✅ Position reçue.\n\nAjoutez un repère pour aider le prestataire (ex: derrière l'école, près de la mosquée).`,
+    ask_location_provider: `📍 Partagez votre position de travail (votre atelier ou votre quartier) pour recevoir les demandes proches de vous.\n\nTapez *IGNORER* pour passer.`,
+    location_saved: `✅ Position enregistrée.`,
+    location_skipped: `👍 Pas de souci. Vous pourrez l'ajouter plus tard avec /position.`,
+    location_failed: `❌ Impossible d'enregistrer la position. Réessayez avec /position.`,
+    location_unexpected: `Je n'attendais pas de position pour le moment. Tapez /start pour commencer.`,
+    distance_line: `📏 Distance: environ {km} km\n`,
+    map_line: `🗺️ Position du client: {url}\n`,
   },
   en: {
-    welcome_lang: `👋 *Welcome to Vitfe!*\n\nChoose your language / Choisissez votre langue:\n\n1️⃣ Français\n2️⃣ English`,
-    main_menu: `👋 *Welcome to Vitfe!*\n\nVitfe instantly connects clients with the best service providers in Dakar.\n\nWhat would you like to do?\n\n1️⃣ I need a service\n2️⃣ I am a provider\n\nReply with the number of your choice.`,
+    welcome_lang: `👋 *Welcome to Kife!*\n\nChoose your language / Choisissez votre langue:\n\n1️⃣ Français\n2️⃣ English`,
+    main_menu: `👋 *Welcome to Kife!*\n\nKife instantly connects clients with the best service providers in Dakar.\n\nWhat would you like to do?\n\n1️⃣ I need a service\n2️⃣ I am a provider\n\nReply with the number of your choice.`,
     pick_category: `🔍 *What service are you looking for?*\n\n{categories}\n\nReply with the number.`,
     ask_address: `📍 *{category}*\n\nWhat is your address in Dakar?\n(Ex: Plateau, Street 10, near the market)`,
     ask_description: `💬 Briefly describe your problem:\n(Ex: "My fridge stopped cooling since yesterday")`,
@@ -94,45 +104,55 @@ const MSG = {
     no_provider: `😔 *No provider available at the moment.*\n\nTry again in 1 hour or contact us:\n📞 *+221777527465*\n\nType /start for a new request.`,
     request_sent: `✅ *Request sent!*\n\nWe notified *{count} available provider(s)*.\nYou will be contacted very soon.\n\n⏱️ If nobody responds within 5 minutes, we will let you know.\n\n📞 Support: +221777527465`,
     timeout: `😔 *No provider available at the moment.*\n\nAll our providers are busy. Try again in 1 hour or contact us:\n📞 *+221777527465*\n\nType /start for a new request.`,
-    provider_notify: `🔔 *New Vitfe Request!*\n\n📋 Service: {category}\n📍 Address: {address}\n💬 Details: {description}\n\nDo you want to accept this request?\nReply *OUI_{id}* to accept\nReply *NON_{id}* to decline`,
+    provider_notify: `🔔 *New Kife Request!*\n\n📋 Service: {category}\n📍 Address: {address}\n{distance_line}💬 Details: {description}\n\nDo you want to accept this request?\nReply *OUI_{id}* to accept\nReply *NON_{id}* to decline`,
     provider_accepted_notify: `✅ *Good news!*\n\n{name} accepted your request!\n📞 Contact: {phone}\n⭐ Rating: {rating}\n\nThey are on their way. Good luck! 🙏`,
-    provider_accepted: `✅ *Request accepted!*\n\n📞 Contact the client: {phone}\n📍 Address: {address}\n\nOnce the job is done, type:\n*TERMINE_{id}*`,
+    provider_accepted: `✅ *Request accepted!*\n\n📞 Contact the client: {phone}\n📍 Address: {address}\n{map_line}\nOnce the job is done, type:\n*TERMINE_{id}*`,
     already_taken: `❌ *Sorry, this request has already been accepted by another provider.*\n\nYou will get the next one! 💪`,
     declined: `👍 Request declined. You will get the next one.`,
     job_done: `✅ Great! Job marked as complete. You are available again.`,
     rate_provider: `🌟 *Rate your provider*\n\nHow was your experience with {name}?\n\n1️⃣ ⭐ Very bad\n2️⃣ ⭐⭐ Bad\n3️⃣ ⭐⭐⭐ OK\n4️⃣ ⭐⭐⭐⭐ Good\n5️⃣ ⭐⭐⭐⭐⭐ Excellent`,
     rate_invalid: `Please reply with a number between 1 and 5.`,
     ask_comment: `Would you like to leave a comment? (Type your comment or *SKIP*)`,
-    rating_thanks: `⭐ *Thank you for your review!*\n\nYour rating helps the Vitfe community.\n\nType /start for a new request.`,
-    provider_space: `👷 *Vitfe Provider Area*\n\nAre you already registered on vitfe.vercel.app?\n\n1️⃣ Yes, I already have an account\n2️⃣ No, I want to register`,
+    rating_thanks: `⭐ *Thank you for your review!*\n\nYour rating helps the Kife community.\n\nType /start for a new request.`,
+    provider_space: `👷 *Kife Provider Area*\n\nAre you already registered on vitfe.vercel.app?\n\n1️⃣ Yes, I already have an account\n2️⃣ No, I want to register`,
     ask_phone_link: `📱 Enter the WhatsApp number used when you signed up:\n(Ex: +221771234567)`,
     account_not_found: `❌ No account found with this number.\n\nCheck the number or type /start to register.`,
     account_linked: `✅ *Account linked successfully!*\n\nWelcome {name}! 🎉\n\n{verified}\n\n*Useful commands:*\n/dispo — Toggle availability\n/stats — View your stats\n/aide — Help`,
     verified_yes: `✅ Your account is verified. You will receive client requests!`,
     verified_no: `⏳ Your ID is being verified.\nSend your ID to +221777527465 on WhatsApp if you haven't done so yet.`,
-    register_start: `👷 *Vitfe Provider Registration*\n\nLet's start — what is your *first name*?`,
+    register_start: `👷 *Kife Provider Registration*\n\nLet's start — what is your *first name*?`,
     ask_lastname: `Your *last name*?`,
     ask_phone: `Your *WhatsApp number*? (Ex: +221771234567)`,
     ask_job: `Your *profession*?\n\n{categories}\n\nReply with the number.`,
     ask_address_provider: `Your *address* in Dakar?`,
-    ask_password: `Create a *password* for your Vitfe dashboard.\n(Minimum 6 characters)`,
+    ask_password: `Create a *password* for your Kife dashboard.\n(Minimum 6 characters)`,
     password_short: `❌ Password too short. Minimum 6 characters.`,
-    already_registered: `❌ This number is already registered on Vitfe.`,
+    already_registered: `❌ This number is already registered on Kife.`,
     register_error: `❌ Registration error. Try again with /start.`,
-    register_success: `🎉 *Welcome to Vitfe, {name}!*\n\n✅ Your account has been created.\n⏳ Waiting for ID verification.\n\n*Next step:*\nSend a photo of your ID (front and back) to:\n📞 +221777527465 on WhatsApp\n\nOnce verified, you will receive client requests!\n\n*Useful commands:*\n/dispo — Toggle availability\n/stats — View your stats\n/aide — Help`,
+    register_success: `🎉 *Welcome to Kife, {name}!*\n\n✅ Your account has been created.\n⏳ Waiting for ID verification.\n\n*Next step:*\nSend a photo of your ID (front and back) to:\n📞 +221777527465 on WhatsApp\n\nOnce verified, you will receive client requests!\n\n*Useful commands:*\n/dispo — Toggle availability\n/stats — View your stats\n/aide — Help`,
     not_provider: `❌ You are not registered as a provider. Type /start to begin.`,
     now_available: `✅ You are now *available*. You will receive new requests.`,
     now_unavailable: `⏸️ You are now *unavailable*. You will not receive requests.`,
-    stats: `📊 *Your Vitfe Stats*\n\n👤 {name}\n🔧 {category}\n📍 {city}\n🟢 Available: {available}\n✅ Verified: {verified}\n\n📈 *This month:*\n🔔 Requests received: {requests}\n✅ Accepted: {accepted}\n⭐ Average rating: {rating}\n🗳️ Number of reviews: {total_ratings}`,
+    stats: `📊 *Your Kife Stats*\n\n👤 {name}\n🔧 {category}\n📍 {city}\n🟢 Available: {available}\n✅ Verified: {verified}\n\n📈 *This month:*\n🔔 Requests received: {requests}\n✅ Accepted: {accepted}\n⭐ Average rating: {rating}\n🗳️ Number of reviews: {total_ratings}`,
     stats_reviews: `\n\n⭐ *Latest reviews:*\n{reviews}`,
     yes_label: `Yes`,
     no_label: `No`,
-    help: `ℹ️ *Vitfe Commands:*\n\n/start — Restart\n/dispo — Toggle availability (providers)\n/stats — View your stats (providers)\n/aide — Show this help\n\n📞 *Support:* +221777527465`,
+    help: `ℹ️ *Kife Commands:*\n\n/start — Restart\n/dispo — Toggle availability (providers)\n/stats — View your stats (providers)\n/position — Update your location (providers)\n/aide — Show this help\n\n📞 *Support:* +221777527465`,
     invalid_choice: `Please reply with *1* or *2*.`,
     invalid_category: `Please choose a valid number.`,
     fallback: `👋 Type /start to begin.\n\nNeed help? Contact us:\n📞 +221777527465`,
-    checkin: `👋 *Hello {name}!*\n\nAre you still available for jobs this month?\n\nReply *OUI* to stay visible in Vitfe results.\n\n⏱️ Without a response within 48h, your profile will be temporarily hidden until your next confirmation.`,
-    checkin_confirmed: `✅ *Thank you!* You remain visible in Vitfe results this month. 🙌`,
+    checkin: `👋 *Hello {name}!*\n\nAre you still available for jobs this month?\n\nReply *OUI* to stay visible in Kife results.\n\n⏱️ Without a response within 48h, your profile will be temporarily hidden until your next confirmation.`,
+    checkin_confirmed: `✅ *Thank you!* You remain visible in Kife results this month. 🙌`,
+    btn_location: `📍 Share my location`,
+    ask_location: `📍 *{category}*\n\nShare your location so the provider can find you easily.\n\nTap the button below, or type your address.`,
+    ask_landmark: `✅ Location received.\n\nAdd a landmark to help the provider (ex: behind the school, near the mosque).`,
+    ask_location_provider: `📍 Share your work location (your workshop or your neighbourhood) to receive requests close to you.\n\nType *SKIP* to continue.`,
+    location_saved: `✅ Location saved.`,
+    location_skipped: `👍 No problem. You can add it later with /position.`,
+    location_failed: `❌ Could not save your location. Try again with /position.`,
+    location_unexpected: `I was not expecting a location right now. Type /start to begin.`,
+    distance_line: `📏 Distance: about {km} km\n`,
+    map_line: `🗺️ Client location: {url}\n`,
   }
 };
 
@@ -189,6 +209,52 @@ function getCategoryName(num, lang = 'fr') {
 }
 
 // ─────────────────────────────────────────
+// LOCATION HELPERS
+// Channel-specific parts live here, so the WhatsApp migration only has to
+// replace askForLocation() and getIncomingLocation(). Everything else
+// (storage, distance, maps link) is channel-independent.
+// ─────────────────────────────────────────
+
+// Telegram: native "share location" button.
+// WhatsApp: send an interactive location_request_message, or a text asking the user to tap + then Location.
+function askForLocation(chatId, text, lang) {
+  return bot.sendMessage(chatId, text, {
+    parse_mode: 'Markdown',
+    reply_markup: {
+      keyboard: [[{ text: t(lang, 'btn_location'), request_location: true }]],
+      resize_keyboard: true,
+      one_time_keyboard: true
+    }
+  });
+}
+
+// Telegram: msg.location.{latitude, longitude}.
+// WhatsApp: message.location.{latitude, longitude}.
+function getIncomingLocation(msg) {
+  if (msg.location && typeof msg.location.latitude === 'number') {
+    return { lat: msg.location.latitude, lng: msg.location.longitude };
+  }
+  return null;
+}
+
+const REMOVE_KEYBOARD = { parse_mode: 'Markdown', reply_markup: { remove_keyboard: true } };
+
+// Plain link: opens the same way from Telegram and WhatsApp
+function mapsLink(lat, lng) {
+  return `https://www.google.com/maps?q=${lat},${lng}`;
+}
+
+// Straight-line distance in km (haversine)
+function distanceKm(lat1, lng1, lat2, lng2) {
+  const toRad = (d) => (d * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+// ─────────────────────────────────────────
 // SESSION MANAGEMENT (In-Memory)
 // ─────────────────────────────────────────
 
@@ -236,10 +302,10 @@ async function findAvailableProviders(category) {
   return data || [];
 }
 
-async function saveRequest(userPhone, category, description, address) {
+async function saveRequest(userPhone, category, description, address, lat = null, lng = null) {
   const { data, error } = await supabase
     .from('requests')
-    .insert([{ user_phone: userPhone, category, description, address, status: 'pending' }])
+    .insert([{ user_phone: userPhone, category, description, address, lat, lng, status: 'pending' }])
     .select().single();
   if (error) console.error('Error saving request:', error);
   return data;
@@ -249,11 +315,17 @@ async function notifyProviders(providers, request, userLang) {
   for (const provider of providers) {
     if (!provider.telegram_chat_id) continue;
     const provLang = 'fr'; // providers always get French for now
+    let distanceLine = '';
+    if (request.lat != null && provider.lat != null) {
+      const km = distanceKm(request.lat, request.lng, provider.lat, provider.lng);
+      distanceLine = t(provLang, 'distance_line', { km: km < 10 ? km.toFixed(1) : Math.round(km) });
+    }
     await bot.sendMessage(provider.telegram_chat_id,
       t(provLang, 'provider_notify', {
         category: request.category,
         address: request.address || (userLang === 'en' ? 'Not specified' : 'Non précisé'),
         description: request.description || (userLang === 'en' ? 'No details' : 'Aucun détail'),
+        distance_line: distanceLine,
         id: request.id
       }),
       { parse_mode: 'Markdown' }
@@ -381,6 +453,16 @@ bot.onText(/\/stats/, async (msg) => {
   bot.sendMessage(chatId, statsMsg, { parse_mode: 'Markdown' });
 });
 
+bot.onText(/\/position/, async (msg) => {
+  const chatId = msg.chat.id;
+  const session = await getSession(chatId);
+  const lang = session.lang || 'fr';
+  const provider = await getProviderByTelegramId(chatId);
+  if (!provider) return bot.sendMessage(chatId, t(lang, 'not_provider'));
+  await setSession(chatId, 'provider_location', {}, lang);
+  await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
+});
+
 bot.onText(/\/aide/, async (msg) => {
   const session = await getSession(msg.chat.id);
   bot.sendMessage(msg.chat.id, t(session.lang || 'fr', 'help'), { parse_mode: 'Markdown' });
@@ -393,12 +475,20 @@ bot.onText(/\/aide/, async (msg) => {
 bot.on('message', async (msg) => {
   const chatId = msg.chat.id;
   const text = msg.text?.trim();
-  if (!text || text.startsWith('/')) return;
+  const location = getIncomingLocation(msg);
+  if ((!text && !location) || (text && text.startsWith('/'))) return;
 
   const session = await getSession(chatId);
   const lang = session.lang || 'fr';
 
-  console.log(`[DEBUG] chatId:${chatId} state:${session.state} lang:${lang} text:${text}`);
+  console.log(`[DEBUG] chatId:${chatId} state:${session.state} lang:${lang} text:${text || '(location)'}`);
+
+  // ── Location pins ──
+  if (location) {
+    await handleLocation(chatId, location, session, lang);
+    return;
+  }
+
   if (text.toUpperCase() === 'OUI' && session.state !== 'waiting') {
     const provider = await getProviderByTelegramId(chatId);
     if (provider) {
@@ -431,30 +521,32 @@ bot.on('message', async (msg) => {
         is_available: false
       }).eq('id', provider.id);
 
+      // Exact pin goes to the provider only after they accept
+      const mapLine = request.lat != null
+        ? t(lang, 'map_line', { url: mapsLink(request.lat, request.lng) })
+        : '';
+
       bot.sendMessage(chatId,
         t(lang, 'provider_accepted', {
           phone: request.user_phone,
           address: request.address || (lang === 'en' ? 'To confirm with client' : 'À confirmer avec le client'),
+          map_line: mapLine,
           id: requestId
         }),
         { parse_mode: 'Markdown' }
       );
 
-      // Notify user — find their session
-      const { data: userSession } = await supabase
-        .from('sessions').select('*').eq('session_data->>requestId', requestId).single().catch(() => ({ data: null }));
-
-      if (userSession) {
-        const userLang = userSession.lang || 'fr';
-        bot.sendMessage(userSession.chat_id,
-          t(userLang, 'provider_accepted_notify', {
-            name: `${provider.first_name} ${provider.last_name}`,
-            phone: provider.phone,
-            rating: provider.rating || (userLang === 'en' ? 'New' : 'Nouveau')
-          }),
-          { parse_mode: 'Markdown' }
-        );
-      }
+      // Notify the customer (their chat id is stored in user_phone)
+      const userSession = await getSession(request.user_phone);
+      const userLang = userSession.lang || 'fr';
+      bot.sendMessage(request.user_phone,
+        t(userLang, 'provider_accepted_notify', {
+          name: `${provider.first_name} ${provider.last_name}`,
+          phone: provider.phone,
+          rating: provider.rating || (userLang === 'en' ? 'New' : 'Nouveau')
+        }),
+        { parse_mode: 'Markdown' }
+      );
 
     } else {
       bot.sendMessage(chatId, t(lang, 'declined'));
@@ -475,9 +567,8 @@ bot.on('message', async (msg) => {
     // Ask user to rate
     const { data: request } = await supabase.from('requests').select('*').eq('id', requestId).single();
     if (request) {
-      const { data: userSession } = await supabase
-        .from('sessions').select('*').eq('chat_id', request.user_phone).single().catch(() => ({ data: null }));
-      const userLang = userSession?.lang || 'fr';
+      const userSession = await getSession(request.user_phone);
+      const userLang = userSession.lang || 'fr';
       await setSession(request.user_phone, 'rating', { requestId, providerId: provider.id, providerName: `${provider.first_name} ${provider.last_name}` }, userLang);
       bot.sendMessage(request.user_phone,
         t(userLang, 'rate_provider', { name: `${provider.first_name} ${provider.last_name}` }),
@@ -520,11 +611,17 @@ bot.on('message', async (msg) => {
       if (CATEGORIES_FR[text]) {
         const categoryFR = CATEGORIES_FR[text]; // always store French in DB
         const categoryDisplay = getCategoryName(text, lang); // show in user's language
-        await setSession(chatId, 'get_address', { category: categoryFR }, lang);
-        bot.sendMessage(chatId, t(lang, 'ask_address', { category: categoryDisplay }), { parse_mode: 'Markdown' });
+        await setSession(chatId, 'get_location', { category: categoryFR }, lang);
+        await askForLocation(chatId, t(lang, 'ask_location', { category: categoryDisplay }), lang);
       } else {
         bot.sendMessage(chatId, t(lang, 'invalid_category'));
       }
+      break;
+
+    case 'get_location':
+      // User typed an address instead of sharing a pin
+      await setSession(chatId, 'get_description', { ...session.data, address: text }, lang);
+      bot.sendMessage(chatId, t(lang, 'ask_description'), REMOVE_KEYBOARD);
       break;
 
     case 'get_address':
@@ -536,7 +633,7 @@ bot.on('message', async (msg) => {
       await setSession(chatId, 'waiting', { ...session.data, description: text }, lang);
       await bot.sendMessage(chatId, t(lang, 'searching'));
 
-      const request = await saveRequest(String(chatId), session.data.category, text, session.data.address);
+      const request = await saveRequest(String(chatId), session.data.category, text, session.data.address, session.data.lat, session.data.lng);
       if (request) {
         await setSession(chatId, 'waiting', { ...session.data, description: text, requestId: request.id }, lang);
         const providers = await findAvailableProviders(session.data.category);
@@ -591,14 +688,26 @@ bot.on('message', async (msg) => {
         await clearSession(chatId);
       } else {
         await supabase.from('providers').update({ telegram_chat_id: String(chatId) }).eq('phone', text);
-        await clearSession(chatId);
-        bot.sendMessage(chatId,
+        const needsLocation = existingProvider.lat == null;
+        if (needsLocation) await setSession(chatId, 'provider_location', {}, lang);
+        else await clearSession(chatId);
+        await bot.sendMessage(chatId,
           t(lang, 'account_linked', {
             name: `${existingProvider.first_name} ${existingProvider.last_name}`,
             verified: t(lang, existingProvider.is_verified ? 'verified_yes' : 'verified_no')
           }),
           { parse_mode: 'Markdown' }
         );
+        if (needsLocation) await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
+      }
+      break;
+
+    case 'provider_location':
+      if (['SKIP', 'IGNORER'].includes(text.toUpperCase())) {
+        await setSession(chatId, 'idle', {}, lang);
+        bot.sendMessage(chatId, t(lang, 'location_skipped'), REMOVE_KEYBOARD);
+      } else {
+        await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
       }
       break;
 
@@ -660,13 +769,39 @@ async function handleProviderRegistration(chatId, text, session, lang) {
       console.error('Registration error:', error);
       bot.sendMessage(chatId, t(lang, error.code === '23505' ? 'already_registered' : 'register_error'));
     } else {
-      await clearSession(chatId);
-      bot.sendMessage(chatId, t(lang, 'register_success', { name: session.data.first_name }), { parse_mode: 'Markdown' });
+      await setSession(chatId, 'provider_location', {}, lang);
+      await bot.sendMessage(chatId, t(lang, 'register_success', { name: session.data.first_name }), { parse_mode: 'Markdown' });
+      await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
     }
   }
 }
 
-console.log('🚀 Vitfe bot is running...');
+// ─────────────────────────────────────────
+// LOCATION HANDLER
+// ─────────────────────────────────────────
+
+async function handleLocation(chatId, location, session, lang) {
+  // Customer sharing a pin for a request
+  if (session.state === 'get_location') {
+    await setSession(chatId, 'get_address', { ...session.data, lat: location.lat, lng: location.lng }, lang);
+    return bot.sendMessage(chatId, t(lang, 'ask_landmark'), REMOVE_KEYBOARD);
+  }
+
+  // Provider sharing their work location
+  if (session.state === 'provider_location') {
+    const { error } = await supabase
+      .from('providers')
+      .update({ lat: location.lat, lng: location.lng })
+      .eq('telegram_chat_id', String(chatId));
+    if (error) console.error('Provider location error:', JSON.stringify(error));
+    await setSession(chatId, 'idle', {}, lang);
+    return bot.sendMessage(chatId, t(lang, error ? 'location_failed' : 'location_saved'), REMOVE_KEYBOARD);
+  }
+
+  return bot.sendMessage(chatId, t(lang, 'location_unexpected'), REMOVE_KEYBOARD);
+}
+
+console.log('🚀 Kife bot is running...');
 
 // Test Supabase connection on startup
 (async () => {
