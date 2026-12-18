@@ -185,7 +185,8 @@ const CATEGORIES_FR = {
   '9': '🍽️ Traiteur/Cuisinier',
   '10': '🛵 Livraison',
   '11': '💈 Coiffeur/Barbier',
-  '12': '➕ Autre'
+  '12': '💇‍♀️ Coiffeuse',
+  '13': '➕ Autre'
 };
 
 const CATEGORIES_EN = {
@@ -199,8 +200,9 @@ const CATEGORIES_EN = {
   '8': '🎨 Painter',
   '9': '🍽️ Caterer/Cook',
   '10': '🛵 Delivery',
-  '11': '💈 Barber/Hairdresser',
-  '12': '➕ Other'
+  '11': '💈 Barber',
+  '12': '💇‍♀️ Hairdresser (women)',
+  '13': '➕ Other'
 };
 
 // Keep CATEGORIES as French for backward compatibility with DB values
