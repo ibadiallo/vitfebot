@@ -77,7 +77,7 @@ const MSG = {
     stats_reviews: `\n\n⭐ *Derniers avis:*\n{reviews}`,
     yes_label: `Oui`,
     no_label: `Non`,
-    help: `ℹ️ *Commandes Kife:*\n\n/start — Recommencer\n/dispo — Activer/désactiver disponibilité (prestataires)\n/stats — Voir vos statistiques (prestataires)\n/position — Mettre à jour votre position (prestataires)\n/supprimer — Supprimer mon compte et mes données\n/aide — Afficher cette aide\n\n📞 *Support:* +221779911506`,
+    help: `ℹ️ *Commandes Kife:*\n\n/start — Recommencer\n/annuler — Annuler ma demande en cours\n/dispo — Activer/désactiver disponibilité (prestataires)\n/stats — Voir vos statistiques (prestataires)\n/position — Mettre à jour votre position (prestataires)\n/supprimer — Supprimer mon compte et mes données\n/aide — Afficher cette aide\n\n📞 *Support:* +221779911506`,
     invalid_choice: `Veuillez répondre avec *1* ou *2*.`,
     invalid_category: `Veuillez choisir un numéro valide.`,
     fallback: `👋 Tapez /start pour commencer.\n\nBesoin d'aide? Contactez-nous:\n📞 +221779911506`,
@@ -107,7 +107,7 @@ const MSG = {
     skip_btn: `Ignorer`,
     offer_ask_price: `💰 *Votre prix* en FCFA pour ce travail?\n(Ex: 5000)\n\nTapez ANNULER pour laisser tomber.`,
     offer_bad_price: `Écrivez le prix en chiffres, par exemple *5000*.`,
-    offer_ask_eta: `⏱️ Dans combien de *minutes* pouvez-vous arriver?\n(Ex: 30)`,
+    offer_ask_eta: `⏱️ Dans combien de temps pouvez-vous arriver?\nTouchez un bouton, ou écrivez un nombre de *minutes*.`,
     offer_bad_eta: `Écrivez un nombre de minutes, par exemple *30*.`,
     offer_sent: `✅ Offre envoyée! Le client choisit. Vous serez prévenu(e) s'il vous retient.`,
     offer_closed: `😔 Cette demande n'est plus ouverte.`,
@@ -118,11 +118,15 @@ const MSG = {
     widened: `🔎 Personne n'a encore répondu. Nous élargissons la recherche à d'autres prestataires.`,
     stale_line: `\n\n📍 Votre position date de plus de 12 h. Tapez /position pour recevoir les demandes proches de vous.`,
     request_error: `❌ Erreur. Réessayez avec /start.`,
-    ask_share_phone: `📞 Voulez-vous partager votre numéro avec {name}, pour qu'il/elle puisse vous appeler?\nTouchez le bouton ci-dessous, ou tapez PASSER.`,
+    ask_share_phone: `📞 Pour que {name} puisse vous appeler, partagez votre numéro.\nTouchez le bouton ci-dessous, ou tapez PASSER pour continuer sans.`,
     btn_share_phone: `📞 Partager mon numéro`,
-    phone_shared: `✅ Numéro envoyé au prestataire.`,
-    phone_skipped: `👍 D'accord. Appelez le prestataire avec le numéro ci-dessus.`,
+    phone_shared: `✅ Choix confirmé. Votre numéro a été envoyé au prestataire.`,
+    phone_skipped: `👍 Choix confirmé. Appelez le prestataire au numéro ci-dessus.`,
     phone_to_provider: `📞 Numéro du client: {phone}`,
+    cancel_done: `✅ Votre demande est annulée. Tapez /start pour une nouvelle demande.`,
+    cancel_none: `Vous n'avez aucune demande en attente.`,
+    cancel_notice: `ℹ️ Le client a annulé sa demande.`,
+    waiting_note: `⏳ Les prestataires ont été prévenus. Nous vous envoyons leurs offres dès qu'elles arrivent.\nTapez /annuler si vous n'en avez plus besoin.`,
     map_line: `🗺️ Position du client: {url}\n`,
   },
   en: {
@@ -168,7 +172,7 @@ const MSG = {
     stats_reviews: `\n\n⭐ *Latest reviews:*\n{reviews}`,
     yes_label: `Yes`,
     no_label: `No`,
-    help: `ℹ️ *Kife Commands:*\n\n/start — Restart\n/dispo — Toggle availability (providers)\n/stats — View your stats (providers)\n/position — Update your location (providers)\n/delete — Delete my account and data\n/aide — Show this help\n\n📞 *Support:* +221779911506`,
+    help: `ℹ️ *Kife Commands:*\n\n/start — Restart\n/cancel — Cancel my current request\n/dispo — Toggle availability (providers)\n/stats — View your stats (providers)\n/position — Update your location (providers)\n/delete — Delete my account and data\n/aide — Show this help\n\n📞 *Support:* +221779911506`,
     invalid_choice: `Please reply with *1* or *2*.`,
     invalid_category: `Please choose a valid number.`,
     fallback: `👋 Type /start to begin.\n\nNeed help? Contact us:\n📞 +221779911506`,
@@ -198,7 +202,7 @@ const MSG = {
     skip_btn: `Ignore`,
     offer_ask_price: `💰 *Your price* in FCFA for this job?\n(Ex: 5000)\n\nType CANCEL to drop it.`,
     offer_bad_price: `Write the price in digits, for example *5000*.`,
-    offer_ask_eta: `⏱️ In how many *minutes* can you arrive?\n(Ex: 30)`,
+    offer_ask_eta: `⏱️ How soon can you arrive?\nTap a button, or write a number of *minutes*.`,
     offer_bad_eta: `Write a number of minutes, for example *30*.`,
     offer_sent: `✅ Offer sent! The customer chooses. You will be told if they pick you.`,
     offer_closed: `😔 This request is no longer open.`,
@@ -209,11 +213,15 @@ const MSG = {
     widened: `🔎 Nobody has answered yet. We are widening the search to more providers.`,
     stale_line: `\n\n📍 Your location is over 12 h old. Type /position to get requests near you.`,
     request_error: `❌ Error. Try again with /start.`,
-    ask_share_phone: `📞 Do you want to share your number with {name}, so they can call you?\nTap the button below, or type SKIP.`,
+    ask_share_phone: `📞 To let {name} call you, share your number.\nTap the button below, or type SKIP to continue without.`,
     btn_share_phone: `📞 Share my number`,
-    phone_shared: `✅ Number sent to the provider.`,
-    phone_skipped: `👍 OK. Call the provider with the number above.`,
+    phone_shared: `✅ Choice confirmed. Your number was sent to the provider.`,
+    phone_skipped: `👍 Choice confirmed. Call the provider on the number above.`,
     phone_to_provider: `📞 Customer number: {phone}`,
+    cancel_done: `✅ Your request is cancelled. Type /start for a new request.`,
+    cancel_none: `You have no pending request.`,
+    cancel_notice: `ℹ️ The customer cancelled their request.`,
+    waiting_note: `⏳ Providers have been notified. We send you their offers as soon as they arrive.\nType /cancel if you no longer need it.`,
     map_line: `🗺️ Client location: {url}\n`,
   }
 };
@@ -416,6 +424,7 @@ function setRequestTimeout(chatId, requestId, lang) {
 // ─────────────────────────────────────────
 
 const FRESH_MS = 12 * 60 * 60 * 1000; // a shared position counts for 12 h
+const waitNoted = new Set();
 const parseTs = (x) => new Date(/Z|[+-]\d\d(:?\d\d)?$/.test(String(x)) ? x : x + 'Z').getTime();
 const isFresh = (p) => p.lat != null && p.location_updated_at && (Date.now() - parseTs(p.location_updated_at)) < FRESH_MS;
 const cleanMd = (v) => String(v || '').replace(/[*_`\[\]]/g, '');
@@ -667,16 +676,9 @@ bot.on('message', async (msg) => {
   if (msg.contact) {
     const cs = await getSession(chatId);
     if (cs.state === 'share_phone' && msg.from && msg.contact.user_id === msg.from.id) {
-      const cl = cs.lang || 'fr';
       const raw = String(msg.contact.phone_number);
       const phone = raw.startsWith('+') ? raw : '+' + raw;
-      const { data: rq } = await supabase.from('requests').update({ customer_phone: phone }).eq('id', cs.data.requestId).select().maybeSingle();
-      if (rq && rq.provider_id) {
-        const { data: pr } = await supabase.from('providers').select('telegram_chat_id').eq('id', rq.provider_id).maybeSingle();
-        if (pr && pr.telegram_chat_id) bot.sendMessage(pr.telegram_chat_id, t('fr', 'phone_to_provider', { phone }));
-      }
-      await clearSession(chatId);
-      await bot.sendMessage(chatId, t(cl, 'phone_shared'), REMOVE_KEYBOARD);
+      await confirmPick(chatId, cs.data.offerId, cs.lang || 'fr', cs.data.username, phone);
     }
     return;
   }
@@ -899,7 +901,13 @@ bot.on('message', async (msg) => {
         return bot.sendMessage(chatId, t(lang, 'offer_bad_price'), { parse_mode: 'Markdown' });
       }
       await setSession(chatId, 'offer_eta', { ...session.data, price }, lang);
-      return bot.sendMessage(chatId, t(lang, 'offer_ask_eta'), { parse_mode: 'Markdown' });
+      return bot.sendMessage(chatId, t(lang, 'offer_ask_eta'), {
+        parse_mode: 'Markdown',
+        reply_markup: { inline_keyboard: [[
+          { text: '15 min', callback_data: 'eta:15' }, { text: '30 min', callback_data: 'eta:30' },
+          { text: '1 h', callback_data: 'eta:60' }, { text: '2 h', callback_data: 'eta:120' }
+        ]] }
+      });
     }
 
     case 'offer_eta': {
@@ -916,8 +924,7 @@ bot.on('message', async (msg) => {
     }
 
     case 'share_phone':
-      await clearSession(chatId);
-      bot.sendMessage(chatId, t(lang, 'phone_skipped'), REMOVE_KEYBOARD);
+      await confirmPick(chatId, session.data.offerId, lang, session.data.username, null);
       break;
 
     case 'provider_register':
@@ -944,7 +951,10 @@ function offerCaption(lang, p, o, km) {
     ? `⭐ ${Number(p.rating).toFixed(1)} (${n} ${en ? (n > 1 ? 'reviews' : 'review') : 'avis'})`
     : (en ? '🆕 New provider' : '🆕 Nouveau prestataire');
   const dist = km != null ? `\n📏 ${en ? 'About' : 'À environ'} ${km < 10 ? km.toFixed(1) : Math.round(km)} km` : '';
-  return `🔔 *${en ? 'New offer' : 'Nouvelle offre'}*\n\n💼 *${name}*${biz}\n${rate}${dist}\n💰 *${fmtPrice(o.price)} FCFA*\n⏱️ ${en ? 'Arrives in ~' : 'Arrive dans ~'}${o.eta_min} min`;
+  const since = p.created_at
+    ? `\n🗓️ ${en ? 'Member since ' : 'Membre depuis '}${new Date(parseTs(p.created_at)).toLocaleDateString(en ? 'en-US' : 'fr-FR', { month: 'short', year: 'numeric' })}`
+    : '';
+  return `🔔 *${en ? 'New offer' : 'Nouvelle offre'}*\n\n💼 *${name}*${biz}\n${rate}${dist}${since}\n💰 *${fmtPrice(o.price)} FCFA*\n⏱️ ${en ? 'Arrives in ~' : 'Arrive dans ~'}${o.eta_min} min`;
 }
 
 async function startOffer(chatId, requestId, lang) {
@@ -990,12 +1000,27 @@ async function submitOffer(chatId, d, lang) {
 async function pickOffer(chatId, offerId, lang, from) {
   const { data: offer } = await supabase.from('offers').select('*').eq('id', offerId).maybeSingle();
   if (!offer) return;
+  const { data: req } = await supabase.from('requests').select('status,user_phone').eq('id', offer.request_id).maybeSingle();
+  if (!req || String(req.user_phone) !== String(chatId)) return;
+  if (req.status !== 'pending') return bot.sendMessage(chatId, t(lang, 'offer_closed'));
+  const { data: prov } = await supabase.from('providers').select('first_name').eq('id', offer.provider_id).maybeSingle();
+  await setSession(chatId, 'share_phone', { offerId, username: from && from.username ? from.username : null }, lang);
+  await bot.sendMessage(chatId,
+    t(lang, 'ask_share_phone', { name: cleanMd(prov ? prov.first_name : '') }),
+    { reply_markup: { keyboard: [[{ text: t(lang, 'btn_share_phone'), request_contact: true }]], resize_keyboard: true, one_time_keyboard: true } }
+  );
+}
+
+async function confirmPick(chatId, offerId, lang, username, phone) {
+  await clearSession(chatId);
+  const { data: offer } = await supabase.from('offers').select('*').eq('id', offerId).maybeSingle();
+  if (!offer) return;
   const { data: req } = await supabase.from('requests').select('*').eq('id', offer.request_id).maybeSingle();
   if (!req || String(req.user_phone) !== String(chatId)) return;
   const { data: upd } = await supabase.from('requests')
-    .update({ provider_id: offer.provider_id, status: 'accepted', accepted_at: new Date().toISOString() })
+    .update({ provider_id: offer.provider_id, status: 'accepted', accepted_at: new Date().toISOString(), customer_phone: phone || null })
     .eq('id', req.id).eq('status', 'pending').select();
-  if (!upd || !upd[0]) return bot.sendMessage(chatId, t(lang, 'offer_closed'));
+  if (!upd || !upd[0]) return bot.sendMessage(chatId, t(lang, 'offer_closed'), REMOVE_KEYBOARD);
 
   await supabase.from('offers').update({ status: 'chosen' }).eq('id', offer.id);
   const { data: others } = await supabase.from('offers').select('provider_id').eq('request_id', req.id).neq('id', offer.id);
@@ -1011,9 +1036,9 @@ async function pickOffer(chatId, offerId, lang, from) {
   if (!provider) return;
   await supabase.from('providers').update({ total_accepted: (provider.total_accepted || 0) + 1, is_available: false }).eq('id', provider.id);
 
-  // Exact pin goes only to the chosen provider
+  // Exact pin and number go only to the chosen provider
   const mapLine = req.lat != null ? t('fr', 'map_line', { url: mapsLink(req.lat, req.lng) }) : '';
-  const who = from && from.username ? '@' + from.username : 'via Telegram';
+  const who = phone || (username ? '@' + username : 'via Telegram');
   if (provider.telegram_chat_id) {
     bot.sendMessage(provider.telegram_chat_id,
       t('fr', 'provider_accepted', {
@@ -1032,14 +1057,29 @@ async function pickOffer(chatId, offerId, lang, from) {
       phone: provider.phone,
       rating: provider.total_ratings > 0 ? Number(provider.rating).toFixed(1) : (lang === 'en' ? 'New' : 'Nouveau')
     }),
-    { parse_mode: 'Markdown' }
+    { parse_mode: 'Markdown', reply_markup: { remove_keyboard: true } }
   );
-  await setSession(chatId, 'share_phone', { requestId: req.id }, lang);
-  await bot.sendMessage(chatId,
-    t(lang, 'ask_share_phone', { name: cleanMd(provider.first_name) }),
-    { reply_markup: { keyboard: [[{ text: t(lang, 'btn_share_phone'), request_contact: true }]], resize_keyboard: true, one_time_keyboard: true } }
-  );
+  await bot.sendMessage(chatId, t(lang, phone ? 'phone_shared' : 'phone_skipped'));
 }
+
+bot.onText(/^\/(annuler|cancel)\b/i, async (msg) => {
+  const chatId = msg.chat.id;
+  const s0 = await getSession(chatId);
+  const lang = s0.lang || 'fr';
+  const { data: reqs } = await supabase.from('requests')
+    .update({ status: 'cancelled', cancelled_at: new Date().toISOString(), cancel_reason: 'customer', lat: null, lng: null })
+    .eq('user_phone', String(chatId)).eq('status', 'pending').select();
+  if (!reqs || !reqs.length) return bot.sendMessage(chatId, t(lang, 'cancel_none'));
+  if (['waiting', 'share_phone'].includes(s0.state)) await clearSession(chatId);
+  for (const r of reqs) {
+    const { data: offs } = await supabase.from('offers').select('provider_id').eq('request_id', r.id);
+    if (offs && offs.length) {
+      const { data: ps } = await supabase.from('providers').select('telegram_chat_id').in('id', offs.map(o => o.provider_id));
+      for (const p of ps || []) if (p.telegram_chat_id) bot.sendMessage(p.telegram_chat_id, t('fr', 'cancel_notice')).catch(() => {});
+    }
+  }
+  bot.sendMessage(chatId, t(lang, 'cancel_done'), REMOVE_KEYBOARD);
+});
 
 async function completeJob(chatId, requestId, lang) {
   const provider = await getProviderByTelegramId(chatId);
@@ -1072,6 +1112,11 @@ bot.on('callback_query', async (q) => {
   try {
     if (act === 'skip') return bot.sendMessage(chatId, t(lang, 'declined'));
     if (act === 'offer') return startOffer(chatId, id, lang);
+    if (act === 'eta') {
+      const cs = await getSession(chatId);
+      if (cs.state !== 'offer_eta') return;
+      return submitOffer(chatId, { ...cs.data, eta: parseInt(id, 10) }, lang);
+    }
     if (act === 'pick') return pickOffer(chatId, id, lang, q.from);
     if (act === 'done') return completeJob(chatId, id, lang);
   } catch (e) { console.error('Callback error:', e); }
@@ -1099,6 +1144,9 @@ async function sweepRequests() {
           await notifyProviders(more, r, lang);
           bot.sendMessage(r.user_phone, t(lang, 'widened')).catch(() => {});
         }
+      } else if (age >= 5 && age < 10 && !count && !waitNoted.has(r.id)) {
+        waitNoted.add(r.id);
+        bot.sendMessage(r.user_phone, t(lang, 'waiting_note'), { parse_mode: 'Markdown' }).catch(() => {});
       }
     }
   } catch (e) { console.error('Sweep error:', e.message); }
