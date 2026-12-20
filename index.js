@@ -64,7 +64,7 @@ const MSG = {
     ask_lastname: `Votre *nom de famille*?`,
     ask_phone: `Votre *numéro WhatsApp*? (Ex: +221771234567)`,
     ask_job: `Votre *métier*?\n\n{categories}\n\nRépondez avec le numéro.`,
-    ask_address_provider: `Votre *adresse* à Dakar?`,
+    ask_address_provider: `Dans quel *quartier* travaillez-vous ? Choisissez dans la liste ci-dessous.`,
     ask_password: `Créez un *mot de passe* pour votre tableau de bord Kife.\n(Minimum 6 caractères)`,
     password_short: `❌ Mot de passe trop court. Minimum 6 caractères.`,
     already_registered: `❌ Ce numéro est déjà enregistré sur Kife.`,
@@ -127,7 +127,7 @@ const MSG = {
     ask_lastname: `Your *last name*?`,
     ask_phone: `Your *WhatsApp number*? (Ex: +221771234567)`,
     ask_job: `Your *profession*?\n\n{categories}\n\nReply with the number.`,
-    ask_address_provider: `Your *address* in Dakar?`,
+    ask_address_provider: `Which *area* do you work in? Pick from the list below.`,
     ask_password: `Create a *password* for your Kife dashboard.\n(Minimum 6 characters)`,
     password_short: `❌ Password too short. Minimum 6 characters.`,
     already_registered: `❌ This number is already registered on Kife.`,
@@ -825,37 +825,47 @@ async function handleProviderRegistration(chatId, text, session, lang) {
   } else if (step === 'category') {
     if (!CATEGORIES_FR[text]) return bot.sendMessage(chatId, t(lang, 'invalid_category'));
     await setSession(chatId, 'provider_register', { ...session.data, category: CATEGORIES_FR[text], step: 'address' }, lang);
-    bot.sendMessage(chatId, t(lang, 'ask_address_provider'), { parse_mode: 'Markdown' });
+    bot.sendMessage(chatId, t(lang, 'ask_address_provider'), quartierKeyboard(lang));
 
   } else if (step === 'address') {
-    await setSession(chatId, 'provider_register', { ...session.data, address: text, step: 'password' }, lang);
-    bot.sendMessage(chatId, t(lang, 'ask_password'), { parse_mode: 'Markdown' });
-
-  } else if (step === 'password') {
-    if (text.length < 6) return bot.sendMessage(chatId, t(lang, 'password_short'));
-    await setSession(chatId, 'provider_register', { ...session.data, password: text, step: 'done' }, lang);
-
-    const { data, error } = await supabase.from('providers').insert([{
-      first_name: session.data.first_name,
-      last_name: session.data.last_name,
-      phone: session.data.phone,
-      password: text,
-      category: session.data.category,
-      city: 'Dakar',
-      address: session.data.address,
-      telegram_chat_id: String(chatId),
-      is_available: true,
-      is_verified: false
-    }]).select().single();
-
-    if (error) {
-      console.error('Registration error:', error);
-      bot.sendMessage(chatId, t(lang, error.code === '23505' ? 'already_registered' : 'register_error'));
+    if (text === t(lang, 'btn_other_quartier')) {
+      await setSession(chatId, 'provider_register', { ...session.data, step: 'address_other' }, lang);
+      bot.sendMessage(chatId, t(lang, 'ask_quartier_other'), REMOVE_KEYBOARD);
+    } else if (QUARTIERS.includes(text)) {
+      await finishProviderRegistration(chatId, { ...session.data, address: text }, lang);
     } else {
-      await setSession(chatId, 'provider_location', {}, lang);
-      await bot.sendMessage(chatId, t(lang, 'register_success', { name: session.data.first_name }), { parse_mode: 'Markdown' });
-      await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
+      bot.sendMessage(chatId, t(lang, 'ask_address_provider'), quartierKeyboard(lang));
     }
+
+  } else if (step === 'address_other') {
+    await finishProviderRegistration(chatId, { ...session.data, address: text.slice(0, 60) }, lang);
+  }
+}
+
+async function finishProviderRegistration(chatId, d, lang) {
+  await setSession(chatId, 'provider_register', { ...d, step: 'done' }, lang);
+
+  // No dashboard exists yet: store a random password instead of asking for one.
+  const { error } = await supabase.from('providers').insert([{
+    first_name: d.first_name,
+    last_name: d.last_name,
+    phone: d.phone,
+    password: require('crypto').randomBytes(12).toString('hex'),
+    category: d.category,
+    city: 'Dakar',
+    address: d.address,
+    telegram_chat_id: String(chatId),
+    is_available: true,
+    is_verified: false
+  }]);
+
+  if (error) {
+    console.error('Registration error:', error);
+    bot.sendMessage(chatId, t(lang, error.code === '23505' ? 'already_registered' : 'register_error'));
+  } else {
+    await setSession(chatId, 'provider_location', {}, lang);
+    await bot.sendMessage(chatId, t(lang, 'register_success', { name: d.first_name }), { parse_mode: 'Markdown' });
+    await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
   }
 }
 
