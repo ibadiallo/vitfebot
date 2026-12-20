@@ -77,7 +77,7 @@ const MSG = {
     stats_reviews: `\n\n⭐ *Derniers avis:*\n{reviews}`,
     yes_label: `Oui`,
     no_label: `Non`,
-    help: `ℹ️ *Commandes Kife:*\n\n/start — Recommencer\n/dispo — Activer/désactiver disponibilité (prestataires)\n/stats — Voir vos statistiques (prestataires)\n/position — Mettre à jour votre position (prestataires)\n/aide — Afficher cette aide\n\n📞 *Support:* +221779911506`,
+    help: `ℹ️ *Commandes Kife:*\n\n/start — Recommencer\n/dispo — Activer/désactiver disponibilité (prestataires)\n/stats — Voir vos statistiques (prestataires)\n/position — Mettre à jour votre position (prestataires)\n/supprimer — Supprimer mon compte et mes données\n/aide — Afficher cette aide\n\n📞 *Support:* +221779911506`,
     invalid_choice: `Veuillez répondre avec *1* ou *2*.`,
     invalid_category: `Veuillez choisir un numéro valide.`,
     fallback: `👋 Tapez /start pour commencer.\n\nBesoin d'aide? Contactez-nous:\n📞 +221779911506`,
@@ -87,6 +87,10 @@ const MSG = {
     ask_location: `📍 *{category}*\n\nPartagez votre position pour que le prestataire vous trouve facilement.\n\nAppuyez sur le bouton ci-dessous, ou tapez votre adresse.`,
     ask_landmark: `✅ Position reçue.\n\nAjoutez un repère pour aider le prestataire (ex: derrière l'école, près de la mosquée).`,
     ask_quartier: `📍 *{category}*\n\nDans quel *quartier* êtes-vous?\nChoisissez dans la liste ci-dessous.`,
+    del_confirm: `⚠️ Supprimer votre compte Kife ?\n\nVos données personnelles (nom, téléphone, adresse, position, messages) seront effacées. Cette action est définitive.\n\nTapez SUPPRIMER pour confirmer, ou n'importe quel autre message pour annuler.`,
+    del_done: `✅ Votre compte et vos données ont été supprimés. Merci d'avoir utilisé Kife. Vous pouvez revenir quand vous voulez avec /start.`,
+    del_cancel: `👍 Suppression annulée. Votre compte est conservé.`,
+    del_error: `❌ Impossible de supprimer le compte pour le moment. Écrivez-nous sur WhatsApp: +221779911506`,
     ask_quartier_other: `Écrivez le nom de votre quartier.`,
     btn_other_quartier: `Autre quartier`,
     ask_location_provider: `📍 Partagez votre position de travail (votre atelier ou votre quartier) pour recevoir les demandes proches de vous.\n\nTapez *IGNORER* pour passer.`,
@@ -140,7 +144,7 @@ const MSG = {
     stats_reviews: `\n\n⭐ *Latest reviews:*\n{reviews}`,
     yes_label: `Yes`,
     no_label: `No`,
-    help: `ℹ️ *Kife Commands:*\n\n/start — Restart\n/dispo — Toggle availability (providers)\n/stats — View your stats (providers)\n/position — Update your location (providers)\n/aide — Show this help\n\n📞 *Support:* +221779911506`,
+    help: `ℹ️ *Kife Commands:*\n\n/start — Restart\n/dispo — Toggle availability (providers)\n/stats — View your stats (providers)\n/position — Update your location (providers)\n/delete — Delete my account and data\n/aide — Show this help\n\n📞 *Support:* +221779911506`,
     invalid_choice: `Please reply with *1* or *2*.`,
     invalid_category: `Please choose a valid number.`,
     fallback: `👋 Type /start to begin.\n\nNeed help? Contact us:\n📞 +221779911506`,
@@ -150,6 +154,10 @@ const MSG = {
     ask_location: `📍 *{category}*\n\nShare your location so the provider can find you easily.\n\nTap the button below, or type your address.`,
     ask_landmark: `✅ Location received.\n\nAdd a landmark to help the provider (ex: behind the school, near the mosque).`,
     ask_quartier: `📍 *{category}*\n\nWhich *area* are you in?\nPick from the list below.`,
+    del_confirm: `⚠️ Delete your Kife account?\n\nYour personal data (name, phone, address, location, messages) will be erased. This cannot be undone.\n\nType DELETE to confirm, or any other message to cancel.`,
+    del_done: `✅ Your account and data have been deleted. Thank you for using Kife. You can come back anytime with /start.`,
+    del_cancel: `👍 Deletion cancelled. Your account is kept.`,
+    del_error: `❌ Could not delete the account right now. Message us on WhatsApp: +221779911506`,
     ask_quartier_other: `Type the name of your area.`,
     btn_other_quartier: `Other area`,
     ask_location_provider: `📍 Share your work location (your workshop or your neighbourhood) to receive requests close to you.\n\nType *SKIP* to continue.`,
@@ -529,6 +537,39 @@ bot.onText(/\/position/, async (msg) => {
   await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
 });
 
+async function deleteAccount(chatId) {
+  const id = String(chatId);
+  const provider = await getProviderByTelegramId(chatId);
+  if (provider) {
+    const { error } = await supabase.from('providers').delete().eq('id', provider.id);
+    if (error) {
+      // Linked to past requests/ratings: keep the history but erase the person.
+      if (error.code !== '23503') { console.error('Delete provider error:', error); return false; }
+      const { error: e2 } = await supabase.from('providers').update({
+        first_name: 'Compte', last_name: 'supprimé', phone: `deleted-${provider.id}`,
+        password: require('crypto').randomBytes(12).toString('hex'),
+        address: null, lat: null, lng: null, telegram_chat_id: null, profile_photo: null,
+        is_available: false, is_verified: false
+      }).eq('id', provider.id);
+      if (e2) { console.error('Anonymize provider error:', e2); return false; }
+    }
+  }
+  // Customer side: cancel open requests, then erase personal details (reviews stay, anonymous).
+  await supabase.from('requests').update({ status: 'cancelled', cancelled_at: new Date().toISOString(), cancel_reason: 'account_deleted' }).eq('user_phone', id).eq('status', 'pending');
+  await supabase.from('requests').update({ user_phone: 'deleted', address: null, description: null, lat: null, lng: null }).eq('user_phone', id);
+  await supabase.from('ratings').update({ user_phone: 'deleted' }).eq('user_phone', id);
+  await supabase.from('disputes').update({ user_phone: 'deleted' }).eq('user_phone', id);
+  return true;
+}
+
+bot.onText(/^\/(supprimer|delete)\b/i, async (msg) => {
+  const chatId = msg.chat.id;
+  const session = await getSession(chatId);
+  const lang = (/^\/delete/i.test(msg.text) ? 'en' : (session.lang || 'fr'));
+  await setSession(chatId, 'confirm_delete', {}, lang);
+  bot.sendMessage(chatId, t(lang, 'del_confirm'));
+});
+
 bot.onText(/\/aide/, async (msg) => {
   const session = await getSession(msg.chat.id);
   bot.sendMessage(msg.chat.id, t(session.lang || 'fr', 'help'), { parse_mode: 'Markdown' });
@@ -791,6 +832,17 @@ bot.on('message', async (msg) => {
         bot.sendMessage(chatId, t(lang, 'location_skipped'), REMOVE_KEYBOARD);
       } else {
         await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
+      }
+      break;
+
+    case 'confirm_delete':
+      if (['SUPPRIMER', 'DELETE'].includes(text.toUpperCase())) {
+        const ok = await deleteAccount(chatId);
+        if (ok) { await clearSession(chatId); await bot.sendMessage(chatId, t(lang, 'del_done')); }
+        else { await clearSession(chatId); await bot.sendMessage(chatId, t(lang, 'del_error')); }
+      } else {
+        await clearSession(chatId);
+        await bot.sendMessage(chatId, t(lang, 'del_cancel'));
       }
       break;
 
