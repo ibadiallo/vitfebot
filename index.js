@@ -205,6 +205,41 @@ const CATEGORIES_EN = {
   '13': '➕ Other'
 };
 
+// Description prompt per trade (key = category number). Falls back to ask_description.
+const DESC_FR = {
+  '1': `🔧 Décrivez le problème de votre véhicule:\n• Marque, modèle et année\n• Ce qui se passe (ne démarre pas, bruit, panne...)\n(Ex: "Toyota Corolla 2012, ne démarre plus le matin")`,
+  '2': `❄️ Quel appareil et quel problème ?\n• Frigo, congélateur, climatiseur...\n• La marque si vous la connaissez\n• Ce qui se passe\n(Ex: "Frigo Samsung, ne refroidit plus depuis hier")`,
+  '3': `⚡ Que faut-il faire ?\n• Panne, installation, prise, compteur...\n• Dans quelle pièce\n(Ex: "Plus de courant dans la cuisine, le disjoncteur saute")`,
+  '4': `🚿 Décrivez le besoin:\n• Fuite, WC, robinet, chauffe-eau, canalisation...\n• Est-ce urgent ?\n(Ex: "Fuite sous l'évier de la cuisine")`,
+  '5': `🪡 De quoi avez-vous besoin ?\n• Retouche, vêtement sur mesure, réparation...\n• Type de vêtement et quantité\n• Pour quand ?\n(Ex: "Un boubou sur mesure pour la Tabaski, dans 2 semaines")`,
+  '6': `📱 Quel téléphone et quel problème ?\n• Marque et modèle\n• Écran cassé, batterie, ne s'allume plus...\n(Ex: "iPhone 11, écran cassé")`,
+  '7': `🏠 Que voulez-vous faire ?\n• Porte, fenêtre, meuble sur mesure, réparation...\n• Les dimensions si vous les avez\n(Ex: "Réparer une porte en bois qui ne ferme plus")`,
+  '8': `🎨 Décrivez les travaux:\n• Intérieur ou extérieur\n• Nombre de pièces ou surface approximative\n(Ex: "Repeindre un salon et deux chambres")`,
+  '9': `🍽️ Parlez-nous de votre événement:\n• Type (mariage, baptême, anniversaire, réunion...)\n• Nombre de personnes\n• Date et lieu\n• Menu ou budget si vous en avez un\n(Ex: "Baptême, 80 personnes, samedi 10 janvier")`,
+  '10': `🛵 Que faut-il livrer ?\n• Quoi (colis, repas, courses...)\n• Où le récupérer et où le livrer\n(Ex: "Un colis à récupérer au Plateau et à livrer aux Parcelles")`,
+  '11': `💈 Que souhaitez-vous ?\n• Type de coupe, barbe, soins...\n• Pour combien de personnes\n• Chez vous ou en salon ?\n(Ex: "Coupe et barbe, à domicile, ce soir")`,
+  '12': `💇‍♀️ Que souhaitez-vous ?\n• Tresses, coiffure, brushing, soins...\n• Le style que vous voulez\n• Chez vous ou en salon ?\n(Ex: "Tresses collées, à domicile, samedi")`
+};
+const DESC_EN = {
+  '1': `🔧 Describe your vehicle's problem:\n• Make, model and year\n• What is happening (won't start, noise, breakdown...)\n(Ex: "2012 Toyota Corolla, won't start in the morning")`,
+  '2': `❄️ Which appliance and what problem?\n• Fridge, freezer, air conditioner...\n• The brand if you know it\n• What is happening\n(Ex: "Samsung fridge, stopped cooling yesterday")`,
+  '3': `⚡ What needs to be done?\n• Outage, installation, socket, meter...\n• In which room\n(Ex: "No power in the kitchen, the breaker keeps tripping")`,
+  '4': `🚿 Describe what you need:\n• Leak, toilet, tap, water heater, pipe...\n• Is it urgent?\n(Ex: "Leak under the kitchen sink")`,
+  '5': `🪡 What do you need?\n• Alteration, made-to-measure clothing, repair...\n• Type of garment and how many\n• By when?\n(Ex: "A made-to-measure boubou for Tabaski, in 2 weeks")`,
+  '6': `📱 Which phone and what problem?\n• Brand and model\n• Broken screen, battery, won't turn on...\n(Ex: "iPhone 11, broken screen")`,
+  '7': `🏠 What would you like done?\n• Door, window, custom furniture, repair...\n• Dimensions if you have them\n(Ex: "Fix a wooden door that no longer closes")`,
+  '8': `🎨 Describe the work:\n• Indoor or outdoor\n• Number of rooms or approximate surface\n(Ex: "Repaint a living room and two bedrooms")`,
+  '9': `🍽️ Tell us about your event:\n• Type (wedding, baptism, birthday, meeting...)\n• Number of guests\n• Date and place\n• Menu or budget if you have one\n(Ex: "Baptism, 80 guests, Saturday January 10")`,
+  '10': `🛵 What needs to be delivered?\n• What (parcel, meal, groceries...)\n• Where to pick it up and where to drop it off\n(Ex: "A parcel to pick up at Plateau and deliver to Parcelles")`,
+  '11': `💈 What would you like?\n• Type of cut, beard, grooming...\n• For how many people\n• At your place or in a salon?\n(Ex: "Haircut and beard, at home, tonight")`,
+  '12': `💇‍♀️ What would you like?\n• Braids, hairstyle, blow-dry, treatment...\n• The style you want\n• At your place or in a salon?\n(Ex: "Feed-in braids, at home, Saturday")`
+};
+function descPrompt(category, lang) {
+  const num = Object.keys(CATEGORIES_FR).find(k => CATEGORIES_FR[k] === category);
+  const table = lang === 'en' ? DESC_EN : DESC_FR;
+  return (num && table[num]) || t(lang, 'ask_description');
+}
+
 // Keep CATEGORIES as French for backward compatibility with DB values
 const CATEGORIES = CATEGORIES_FR;
 
@@ -669,12 +704,12 @@ bot.on('message', async (msg) => {
     case 'get_location':
       // User typed an address instead of sharing a pin
       await setSession(chatId, 'get_description', { ...session.data, address: fullAddress(session.data, text) }, lang);
-      bot.sendMessage(chatId, t(lang, 'ask_description'), REMOVE_KEYBOARD);
+      bot.sendMessage(chatId, descPrompt(session.data.category, lang), REMOVE_KEYBOARD);
       break;
 
     case 'get_address':
       await setSession(chatId, 'get_description', { ...session.data, address: fullAddress(session.data, text) }, lang);
-      bot.sendMessage(chatId, t(lang, 'ask_description'), { parse_mode: 'Markdown' });
+      bot.sendMessage(chatId, descPrompt(session.data.category, lang));
       break;
 
     case 'get_description':
