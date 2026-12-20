@@ -59,7 +59,7 @@ const MSG = {
     account_not_found: `❌ Aucun compte trouvé avec ce numéro.\n\nVérifiez le numéro ou tapez /start pour vous inscrire.`,
     account_linked: `✅ *Compte lié avec succès!*\n\nBienvenue {name}! 🎉\n\n{verified}\n\n*Commandes utiles:*\n/dispo — Activer/désactiver disponibilité\n/stats — Voir vos statistiques\n/aide — Aide`,
     verified_yes: `✅ Votre compte est vérifié. Vous recevrez les demandes de clients!`,
-    verified_no: `⏳ Votre compte est en cours de validation.\nÉcrivez-nous à +221779911506 sur WhatsApp si ce n'est pas encore fait.`,
+    verified_no: `📸 Il manque encore votre selfie pour activer votre compte.`,
     register_start: `👷 *Inscription prestataire Kife*\n\nPour commencer, quel est votre *prénom*?`,
     ask_lastname: `Votre *nom de famille*?`,
     ask_phone: `Votre *numéro WhatsApp*? (Ex: +221771234567)`,
@@ -91,6 +91,10 @@ const MSG = {
     del_done: `✅ Votre compte et vos données ont été supprimés. Merci d'avoir utilisé Kife. Vous pouvez revenir quand vous voulez avec /start.`,
     del_cancel: `👍 Suppression annulée. Votre compte est conservé.`,
     del_error: `❌ Impossible de supprimer le compte pour le moment. Écrivez-nous sur WhatsApp: +221779911506`,
+    ask_selfie: `📸 *Dernière étape:* envoyez un *selfie* de vous (visage bien visible).\n\nLes clients verront votre photo avant de vous choisir.`,
+    selfie_invalid: `📸 Envoyez une *photo* (un selfie), pas un texte.`,
+    ask_business: `🏷️ Avez-vous un *nom de business* ? (ex: "Garage Ndiaye")\n\nÉcrivez-le, ou tapez *PASSER*.`,
+    register_done: `🎉 *Bienvenue sur Kife, {name}!*\n\n✅ Votre compte est *actif*. Vous recevrez les demandes de clients de votre métier.\n\n*Commandes utiles:*\n/dispo — Activer/désactiver disponibilité\n/stats — Voir vos statistiques\n/position — Mettre à jour votre position\n/supprimer — Supprimer mon compte\n/aide — Aide`,
     ask_quartier_other: `Écrivez le nom de votre quartier.`,
     btn_other_quartier: `Autre quartier`,
     ask_location_provider: `📍 Partagez votre position de travail (votre atelier ou votre quartier) pour recevoir les demandes proches de vous.\n\nTapez *IGNORER* pour passer.`,
@@ -126,7 +130,7 @@ const MSG = {
     account_not_found: `❌ No account found with this number.\n\nCheck the number or type /start to register.`,
     account_linked: `✅ *Account linked successfully!*\n\nWelcome {name}! 🎉\n\n{verified}\n\n*Useful commands:*\n/dispo — Toggle availability\n/stats — View your stats\n/aide — Help`,
     verified_yes: `✅ Your account is verified. You will receive client requests!`,
-    verified_no: `⏳ Your account is being reviewed.\nMessage us on WhatsApp at +221779911506 if you haven't done so yet.`,
+    verified_no: `📸 Your selfie is still missing to activate your account.`,
     register_start: `👷 *Kife Provider Registration*\n\nLet's start — what is your *first name*?`,
     ask_lastname: `Your *last name*?`,
     ask_phone: `Your *WhatsApp number*? (Ex: +221771234567)`,
@@ -158,6 +162,10 @@ const MSG = {
     del_done: `✅ Your account and data have been deleted. Thank you for using Kife. You can come back anytime with /start.`,
     del_cancel: `👍 Deletion cancelled. Your account is kept.`,
     del_error: `❌ Could not delete the account right now. Message us on WhatsApp: +221779911506`,
+    ask_selfie: `📸 *Last step:* send a *selfie* of yourself (face clearly visible).\n\nCustomers will see your photo before choosing you.`,
+    selfie_invalid: `📸 Please send a *photo* (a selfie), not text.`,
+    ask_business: `🏷️ Do you have a *business name*? (ex: "Ndiaye Garage")\n\nType it, or type *SKIP*.`,
+    register_done: `🎉 *Welcome to Kife, {name}!*\n\n✅ Your account is *active*. You will receive customer requests for your trade.\n\n*Useful commands:*\n/dispo — Toggle availability\n/stats — View your stats\n/position — Update your location\n/delete — Delete my account\n/aide — Help`,
     ask_quartier_other: `Type the name of your area.`,
     btn_other_quartier: `Other area`,
     ask_location_provider: `📍 Share your work location (your workshop or your neighbourhood) to receive requests close to you.\n\nType *SKIP* to continue.`,
@@ -583,6 +591,11 @@ bot.on('message', async (msg) => {
   const chatId = msg.chat.id;
   const text = msg.text?.trim();
   const location = getIncomingLocation(msg);
+  if (msg.photo) {
+    const ps = await getSession(chatId);
+    if (ps.state === 'provider_photo') return handleProviderPhoto(chatId, msg, ps.lang || 'fr');
+    return;
+  }
   if ((!text && !location) || (text && text.startsWith('/'))) return;
 
   const session = await getSession(chatId);
@@ -812,17 +825,20 @@ bot.on('message', async (msg) => {
         await clearSession(chatId);
       } else {
         await supabase.from('providers').update({ telegram_chat_id: String(chatId) }).eq('phone', text);
+        const needsPhoto = !existingProvider.profile_photo;
         const needsLocation = existingProvider.lat == null;
-        if (needsLocation) await setSession(chatId, 'provider_location', {}, lang);
+        if (needsPhoto) await setSession(chatId, 'provider_photo', {}, lang);
+        else if (needsLocation) await setSession(chatId, 'provider_location', {}, lang);
         else await clearSession(chatId);
         await bot.sendMessage(chatId,
           t(lang, 'account_linked', {
             name: `${existingProvider.first_name} ${existingProvider.last_name}`,
-            verified: t(lang, existingProvider.is_verified ? 'verified_yes' : 'verified_no')
+            verified: t(lang, existingProvider.is_verified && !needsPhoto ? 'verified_yes' : 'verified_no')
           }),
           { parse_mode: 'Markdown' }
         );
-        if (needsLocation) await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
+        if (needsPhoto) await bot.sendMessage(chatId, t(lang, 'ask_selfie'), REMOVE_KEYBOARD);
+        else if (needsLocation) await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
       }
       break;
 
@@ -833,6 +849,18 @@ bot.on('message', async (msg) => {
       } else {
         await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
       }
+      break;
+
+    case 'provider_photo':
+      bot.sendMessage(chatId, t(lang, 'selfie_invalid'), { parse_mode: 'Markdown' });
+      break;
+
+    case 'provider_business':
+      if (!['SKIP', 'PASSER'].includes(text.toUpperCase())) {
+        const { error: bErr } = await supabase.from('providers').update({ business_name: text.slice(0, 60) }).eq('telegram_chat_id', String(chatId));
+        if (bErr) console.error('Business name error:', JSON.stringify(bErr));
+      }
+      await finishProviderOnboarding(chatId, lang);
       break;
 
     case 'confirm_delete':
@@ -915,11 +943,51 @@ async function finishProviderRegistration(chatId, d, lang) {
     console.error('Registration error:', error);
     bot.sendMessage(chatId, t(lang, error.code === '23505' ? 'already_registered' : 'register_error'));
   } else {
-    await setSession(chatId, 'provider_location', {}, lang);
-    await bot.sendMessage(chatId, t(lang, 'register_success', { name: d.first_name }), { parse_mode: 'Markdown' });
-    await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
+    await setSession(chatId, 'provider_photo', {}, lang);
+    await bot.sendMessage(chatId, t(lang, 'ask_selfie'), REMOVE_KEYBOARD);
   }
 }
+
+const ADMIN_CHAT_ID = process.env.ADMIN_CHAT_ID ? String(process.env.ADMIN_CHAT_ID) : null;
+
+// Selfie received: the provider is activated automatically.
+async function handleProviderPhoto(chatId, msg, lang) {
+  const fileId = msg.photo[msg.photo.length - 1].file_id;
+  const { data: provider, error } = await supabase.from('providers')
+    .update({ profile_photo: fileId, is_verified: true, is_available: true })
+    .eq('telegram_chat_id', String(chatId)).select().maybeSingle();
+  if (error || !provider) {
+    console.error('Selfie save error:', error);
+    return bot.sendMessage(chatId, t(lang, 'register_error'));
+  }
+  await setSession(chatId, 'provider_business', {}, lang);
+  await bot.sendMessage(chatId, t(lang, 'ask_business'), REMOVE_KEYBOARD);
+  if (ADMIN_CHAT_ID) {
+    const caption = `🆕 Nouveau prestataire actif\n${provider.first_name} ${provider.last_name}\n${provider.category}\n${provider.address || ''}\n📞 ${provider.phone}\n\nPour le suspendre: /suspendre ${provider.phone}`;
+    bot.sendPhoto(ADMIN_CHAT_ID, fileId, { caption }).catch(e => console.error('Admin notify error:', e.message));
+  }
+}
+
+async function finishProviderOnboarding(chatId, lang) {
+  const provider = await getProviderByTelegramId(chatId);
+  await bot.sendMessage(chatId, t(lang, 'register_done', { name: provider ? provider.first_name : '' }), { parse_mode: 'Markdown' });
+  if (provider && provider.lat == null) {
+    await setSession(chatId, 'provider_location', {}, lang);
+    await askForLocation(chatId, t(lang, 'ask_location_provider'), lang);
+  } else {
+    await clearSession(chatId);
+  }
+}
+
+// Admin only: /suspendre +221XXXXXXXXX
+bot.onText(/^\/suspendre\s+(\S+)/i, async (msg, match) => {
+  const chatId = String(msg.chat.id);
+  if (!ADMIN_CHAT_ID || chatId !== ADMIN_CHAT_ID) return;
+  const { data, error } = await supabase.from('providers')
+    .update({ is_verified: false, is_available: false }).eq('phone', match[1]).select().maybeSingle();
+  if (error || !data) return bot.sendMessage(chatId, '❌ Prestataire introuvable.');
+  bot.sendMessage(chatId, `⛔ ${data.first_name} ${data.last_name} suspendu.`);
+});
 
 // ─────────────────────────────────────────
 // LOCATION HANDLER
