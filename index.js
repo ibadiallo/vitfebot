@@ -42,11 +42,11 @@ const MSG = {
     ask_description: `💬 Décrivez brièvement votre problème:\n(Ex: "Mon frigo ne refroidit plus depuis hier")`,
     searching: `🔍 Recherche du meilleur prestataire disponible...`,
     no_provider: `😔 *Aucun prestataire disponible pour le moment.*\n\nRéessayez dans 1 heure ou contactez-nous:\n📞 *+221779911506*\n\nTapez /start pour une nouvelle demande.`,
-    request_sent: `✅ *Demande envoyée!*\n\nNous avons notifié *{count} prestataire(s)* disponible(s).\nVous serez contacté(e) très bientôt.\n\n⏱️ Si personne ne répond dans 5 minutes, nous vous préviendrons.\n\n📞 Support: +221779911506`,
+    request_sent: `✅ *Demande envoyée!*\n\nNous avons prévenu *{count} prestataire(s)*.\nIls vous envoient leur offre (prix et heure d'arrivée) ici, et vous choisissez.\n\n⏱️ Si personne ne répond dans 10 minutes, nous élargissons la recherche.\n\n📞 Support: +221779911506`,
     timeout: `😔 *Aucun prestataire disponible pour le moment.*\n\nTous nos prestataires sont occupés. Réessayez dans 1 heure ou contactez-nous:\n📞 *+221779911506*\n\nTapez /start pour une nouvelle demande.`,
-    provider_notify: `🔔 *Nouvelle demande Kife!*\n\n📋 Service: {category}\n📍 Adresse: {address}\n{distance_line}💬 Détails: {description}\n\nVoulez-vous accepter cette demande?\nRépondez *OUI_{id}* pour accepter\nRépondez *NON_{id}* pour décliner`,
+    provider_notify: `🔔 *Nouvelle demande Kife!*\n\n📋 Service: {category}\n📍 Adresse: {address}\n{distance_line}💬 Détails: {description}\n\nVoulez-vous faire une offre (prix et heure d'arrivée)?`,
     provider_accepted_notify: `✅ *Bonne nouvelle!*\n\n{name} a accepté votre demande!\n📞 Contact: {phone}\n⭐ Note: {rating}\n\nIl/elle arrive bientôt. Bonne chance! 🙏`,
-    provider_accepted: `✅ *Demande acceptée!*\n\n📞 Contactez le client: {phone}\n📍 Adresse: {address}\n{map_line}\nUne fois le travail terminé, tapez:\n*TERMINE_{id}*`,
+    provider_accepted: `✅ *Demande acceptée!*\n\n👤 Client: {phone}\n📍 Adresse: {address}\n{map_line}\nUne fois le travail terminé, tapez:\n*TERMINE_{id}*`,
     already_taken: `❌ *Désolé, cette demande a déjà été acceptée par un autre prestataire.*\n\nVous recevrez la prochaine! 💪`,
     declined: `👍 Demande déclinée. Vous recevrez la prochaine.`,
     job_done: `✅ Parfait! Travail marqué comme terminé. Vous êtes de nouveau disponible.`,
@@ -103,6 +103,26 @@ const MSG = {
     location_failed: `❌ Impossible d'enregistrer la position. Réessayez avec /position.`,
     location_unexpected: `Je n'attendais pas de position pour le moment. Tapez /start pour commencer.`,
     distance_line: `📏 Distance: environ {km} km\n`,
+    offer_btn: `💰 Faire une offre`,
+    skip_btn: `Ignorer`,
+    offer_ask_price: `💰 *Votre prix* en FCFA pour ce travail?\n(Ex: 5000)\n\nTapez ANNULER pour laisser tomber.`,
+    offer_bad_price: `Écrivez le prix en chiffres, par exemple *5000*.`,
+    offer_ask_eta: `⏱️ Dans combien de *minutes* pouvez-vous arriver?\n(Ex: 30)`,
+    offer_bad_eta: `Écrivez un nombre de minutes, par exemple *30*.`,
+    offer_sent: `✅ Offre envoyée! Le client choisit. Vous serez prévenu(e) s'il vous retient.`,
+    offer_closed: `😔 Cette demande n'est plus ouverte.`,
+    offer_cancel: `👍 D'accord, offre annulée.`,
+    offer_lost: `Le client a choisi un autre prestataire. Vous recevrez la prochaine demande! 💪`,
+    btn_pick: `✅ Choisir`,
+    btn_done: `✅ Travail terminé`,
+    widened: `🔎 Personne n'a encore répondu. Nous élargissons la recherche à d'autres prestataires.`,
+    stale_line: `\n\n📍 Votre position date de plus de 12 h. Tapez /position pour recevoir les demandes proches de vous.`,
+    request_error: `❌ Erreur. Réessayez avec /start.`,
+    ask_share_phone: `📞 Voulez-vous partager votre numéro avec {name}, pour qu'il/elle puisse vous appeler?\nTouchez le bouton ci-dessous, ou tapez PASSER.`,
+    btn_share_phone: `📞 Partager mon numéro`,
+    phone_shared: `✅ Numéro envoyé au prestataire.`,
+    phone_skipped: `👍 D'accord. Appelez le prestataire avec le numéro ci-dessus.`,
+    phone_to_provider: `📞 Numéro du client: {phone}`,
     map_line: `🗺️ Position du client: {url}\n`,
   },
   en: {
@@ -113,11 +133,11 @@ const MSG = {
     ask_description: `💬 Briefly describe your problem:\n(Ex: "My fridge stopped cooling since yesterday")`,
     searching: `🔍 Searching for the best available provider...`,
     no_provider: `😔 *No provider available at the moment.*\n\nTry again in 1 hour or contact us:\n📞 *+221779911506*\n\nType /start for a new request.`,
-    request_sent: `✅ *Request sent!*\n\nWe notified *{count} available provider(s)*.\nYou will be contacted very soon.\n\n⏱️ If nobody responds within 5 minutes, we will let you know.\n\n📞 Support: +221779911506`,
+    request_sent: `✅ *Request sent!*\n\nWe notified *{count} provider(s)*.\nThey send you their offer (price and arrival time) here, and you choose.\n\n⏱️ If nobody answers within 10 minutes, we widen the search.\n\n📞 Support: +221779911506`,
     timeout: `😔 *No provider available at the moment.*\n\nAll our providers are busy. Try again in 1 hour or contact us:\n📞 *+221779911506*\n\nType /start for a new request.`,
-    provider_notify: `🔔 *New Kife Request!*\n\n📋 Service: {category}\n📍 Address: {address}\n{distance_line}💬 Details: {description}\n\nDo you want to accept this request?\nReply *OUI_{id}* to accept\nReply *NON_{id}* to decline`,
+    provider_notify: `🔔 *New Kife Request!*\n\n📋 Service: {category}\n📍 Address: {address}\n{distance_line}💬 Details: {description}\n\nDo you want to make an offer (price and arrival time)?`,
     provider_accepted_notify: `✅ *Good news!*\n\n{name} accepted your request!\n📞 Contact: {phone}\n⭐ Rating: {rating}\n\nThey are on their way. Good luck! 🙏`,
-    provider_accepted: `✅ *Request accepted!*\n\n📞 Contact the client: {phone}\n📍 Address: {address}\n{map_line}\nOnce the job is done, type:\n*TERMINE_{id}*`,
+    provider_accepted: `✅ *Request accepted!*\n\n👤 Client: {phone}\n📍 Address: {address}\n{map_line}\nOnce the job is done, type:\n*TERMINE_{id}*`,
     already_taken: `❌ *Sorry, this request has already been accepted by another provider.*\n\nYou will get the next one! 💪`,
     declined: `👍 Request declined. You will get the next one.`,
     job_done: `✅ Great! Job marked as complete. You are available again.`,
@@ -174,6 +194,26 @@ const MSG = {
     location_failed: `❌ Could not save your location. Try again with /position.`,
     location_unexpected: `I was not expecting a location right now. Type /start to begin.`,
     distance_line: `📏 Distance: about {km} km\n`,
+    offer_btn: `💰 Make an offer`,
+    skip_btn: `Ignore`,
+    offer_ask_price: `💰 *Your price* in FCFA for this job?\n(Ex: 5000)\n\nType CANCEL to drop it.`,
+    offer_bad_price: `Write the price in digits, for example *5000*.`,
+    offer_ask_eta: `⏱️ In how many *minutes* can you arrive?\n(Ex: 30)`,
+    offer_bad_eta: `Write a number of minutes, for example *30*.`,
+    offer_sent: `✅ Offer sent! The customer chooses. You will be told if they pick you.`,
+    offer_closed: `😔 This request is no longer open.`,
+    offer_cancel: `👍 OK, offer cancelled.`,
+    offer_lost: `The customer chose another provider. You will get the next request! 💪`,
+    btn_pick: `✅ Choose`,
+    btn_done: `✅ Job done`,
+    widened: `🔎 Nobody has answered yet. We are widening the search to more providers.`,
+    stale_line: `\n\n📍 Your location is over 12 h old. Type /position to get requests near you.`,
+    request_error: `❌ Error. Try again with /start.`,
+    ask_share_phone: `📞 Do you want to share your number with {name}, so they can call you?\nTap the button below, or type SKIP.`,
+    btn_share_phone: `📞 Share my number`,
+    phone_shared: `✅ Number sent to the provider.`,
+    phone_skipped: `👍 OK. Call the provider with the number above.`,
+    phone_to_provider: `📞 Customer number: {phone}`,
     map_line: `🗺️ Client location: {url}\n`,
   }
 };
@@ -375,13 +415,34 @@ function setRequestTimeout(chatId, requestId, lang) {
 // HELPERS
 // ─────────────────────────────────────────
 
-async function findAvailableProviders(category) {
+const FRESH_MS = 12 * 60 * 60 * 1000; // a shared position counts for 12 h
+const parseTs = (x) => new Date(/Z|[+-]\d\d(:?\d\d)?$/.test(String(x)) ? x : x + 'Z').getTime();
+const isFresh = (p) => p.lat != null && p.location_updated_at && (Date.now() - parseTs(p.location_updated_at)) < FRESH_MS;
+const cleanMd = (v) => String(v || '').replace(/[*_`\[\]]/g, '');
+
+// Stage 1 = within 5 km (or same quartier if no usable position). Stage 2 = within 10 km, plus everyone without a usable position.
+async function findProviders(category, req, stage) {
   const { data, error } = await supabase
     .from('providers').select('*')
-    .eq('category', category).eq('is_available', true).eq('is_verified', true)
-    .order('rating', { ascending: false });
+    .eq('category', category).eq('is_available', true).eq('is_verified', true);
   if (error) console.error('Error finding providers:', error);
-  return data || [];
+  const radius = stage === 1 ? 5 : 10;
+  const out = [];
+  for (const p of data || []) {
+    if (!p.telegram_chat_id) continue;
+    let km = null, ok = false;
+    if (req.lat != null && isFresh(p)) {
+      km = distanceKm(req.lat, req.lng, p.lat, p.lng);
+      ok = km <= radius;
+    } else if (stage === 1) {
+      ok = !!(req.address && p.address && req.address.toLowerCase().includes(String(p.address).toLowerCase()));
+    } else {
+      ok = true;
+    }
+    if (ok) out.push({ ...p, km });
+  }
+  out.sort((a, b) => (a.km == null) - (b.km == null) || (a.km || 0) - (b.km || 0) || (b.total_ratings || 0) - (a.total_ratings || 0));
+  return out;
 }
 
 async function saveRequest(userPhone, category, description, address, lat = null, lng = null) {
@@ -398,20 +459,27 @@ async function notifyProviders(providers, request, userLang) {
     if (!provider.telegram_chat_id) continue;
     const provLang = 'fr'; // providers always get French for now
     let distanceLine = '';
-    if (request.lat != null && provider.lat != null) {
-      const km = distanceKm(request.lat, request.lng, provider.lat, provider.lng);
-      distanceLine = t(provLang, 'distance_line', { km: km < 10 ? km.toFixed(1) : Math.round(km) });
+    if (provider.km != null) {
+      distanceLine = t(provLang, 'distance_line', { km: provider.km < 10 ? provider.km.toFixed(1) : Math.round(provider.km) });
     }
-    await bot.sendMessage(provider.telegram_chat_id,
-      t(provLang, 'provider_notify', {
-        category: request.category,
-        address: request.address || (userLang === 'en' ? 'Not specified' : 'Non précisé'),
-        description: request.description || (userLang === 'en' ? 'No details' : 'Aucun détail'),
-        distance_line: distanceLine,
-        id: request.id
-      }),
-      { parse_mode: 'Markdown' }
-    );
+    let text = t(provLang, 'provider_notify', {
+      category: request.category,
+      address: request.address || (userLang === 'en' ? 'Not specified' : 'Non précisé'),
+      description: request.description || (userLang === 'en' ? 'No details' : 'Aucun détail'),
+      distance_line: distanceLine,
+      id: request.id
+    });
+    if (!isFresh(provider)) text += t(provLang, 'stale_line');
+    const kb = { inline_keyboard: [[
+      { text: t(provLang, 'offer_btn'), callback_data: 'offer:' + request.id },
+      { text: t(provLang, 'skip_btn'), callback_data: 'skip:' + request.id }
+    ]] };
+    try {
+      await bot.sendMessage(provider.telegram_chat_id, text, { parse_mode: 'Markdown', reply_markup: kb });
+    } catch (e) {
+      try { await bot.sendMessage(provider.telegram_chat_id, text.replace(/[*_`]/g, ''), { reply_markup: kb }); }
+      catch (e2) { console.error('Notify provider error:', e2.message); }
+    }
   }
 }
 
@@ -564,7 +632,7 @@ async function deleteAccount(chatId) {
   }
   // Customer side: cancel open requests, then erase personal details (reviews stay, anonymous).
   await supabase.from('requests').update({ status: 'cancelled', cancelled_at: new Date().toISOString(), cancel_reason: 'account_deleted' }).eq('user_phone', id).eq('status', 'pending');
-  await supabase.from('requests').update({ user_phone: 'deleted', address: null, description: null, lat: null, lng: null }).eq('user_phone', id);
+  await supabase.from('requests').update({ user_phone: 'deleted', address: null, description: null, lat: null, lng: null, customer_phone: null }).eq('user_phone', id);
   await supabase.from('ratings').update({ user_phone: 'deleted' }).eq('user_phone', id);
   await supabase.from('disputes').update({ user_phone: 'deleted' }).eq('user_phone', id);
   return true;
@@ -596,6 +664,22 @@ bot.on('message', async (msg) => {
     if (ps.state === 'provider_photo') return handleProviderPhoto(chatId, msg, ps.lang || 'fr');
     return;
   }
+  if (msg.contact) {
+    const cs = await getSession(chatId);
+    if (cs.state === 'share_phone' && msg.from && msg.contact.user_id === msg.from.id) {
+      const cl = cs.lang || 'fr';
+      const raw = String(msg.contact.phone_number);
+      const phone = raw.startsWith('+') ? raw : '+' + raw;
+      const { data: rq } = await supabase.from('requests').update({ customer_phone: phone }).eq('id', cs.data.requestId).select().maybeSingle();
+      if (rq && rq.provider_id) {
+        const { data: pr } = await supabase.from('providers').select('telegram_chat_id').eq('id', rq.provider_id).maybeSingle();
+        if (pr && pr.telegram_chat_id) bot.sendMessage(pr.telegram_chat_id, t('fr', 'phone_to_provider', { phone }));
+      }
+      await clearSession(chatId);
+      await bot.sendMessage(chatId, t(cl, 'phone_shared'), REMOVE_KEYBOARD);
+    }
+    return;
+  }
   if ((!text && !location) || (text && text.startsWith('/'))) return;
 
   const session = await getSession(chatId);
@@ -617,85 +701,9 @@ bot.on('message', async (msg) => {
     }
   }
 
-  // ── Provider accepting/declining requests ──
-  if (text.startsWith('OUI_') || text.startsWith('NON_')) {
-    const parts = text.split('_');
-    const action = parts[0];
-    const requestId = parts[1];
-    const provider = await getProviderByTelegramId(chatId);
-    if (!provider) return;
-
-    if (action === 'OUI') {
-      const { data: updatedRequests, error: updateError } = await supabase
-        .from('requests')
-        .update({ provider_id: provider.id, status: 'accepted', accepted_at: new Date() })
-        .eq('id', requestId).eq('status', 'pending').select();
-
-      const request = updatedRequests?.[0];
-      if (!request || updateError) {
-        return bot.sendMessage(chatId, t(lang, 'already_taken'), { parse_mode: 'Markdown' });
-      }
-
-      await supabase.from('providers').update({
-        total_accepted: (provider.total_accepted || 0) + 1,
-        is_available: false
-      }).eq('id', provider.id);
-
-      // Exact pin goes to the provider only after they accept
-      const mapLine = request.lat != null
-        ? t(lang, 'map_line', { url: mapsLink(request.lat, request.lng) })
-        : '';
-
-      bot.sendMessage(chatId,
-        t(lang, 'provider_accepted', {
-          phone: request.user_phone,
-          address: request.address || (lang === 'en' ? 'To confirm with client' : 'À confirmer avec le client'),
-          map_line: mapLine,
-          id: requestId
-        }),
-        { parse_mode: 'Markdown' }
-      );
-
-      // Notify the customer (their chat id is stored in user_phone)
-      const userSession = await getSession(request.user_phone);
-      const userLang = userSession.lang || 'fr';
-      bot.sendMessage(request.user_phone,
-        t(userLang, 'provider_accepted_notify', {
-          name: `${provider.first_name} ${provider.last_name}`,
-          phone: provider.phone,
-          rating: provider.rating || (userLang === 'en' ? 'New' : 'Nouveau')
-        }),
-        { parse_mode: 'Markdown' }
-      );
-
-    } else {
-      bot.sendMessage(chatId, t(lang, 'declined'));
-    }
-    return;
-  }
-
-  // ── Job completion ──
+  // ── Job completion (typed) ──
   if (text.startsWith('TERMINE_')) {
-    const requestId = text.split('_')[1];
-    const provider = await getProviderByTelegramId(chatId);
-    if (!provider) return;
-
-    await supabase.from('requests').update({ status: 'completed', completed_at: new Date() }).eq('id', requestId);
-    await supabase.from('providers').update({ is_available: true }).eq('id', provider.id);
-    bot.sendMessage(chatId, t(lang, 'job_done'));
-
-    // Ask user to rate
-    const { data: request } = await supabase.from('requests').select('*').eq('id', requestId).single();
-    if (request) {
-      const userSession = await getSession(request.user_phone);
-      const userLang = userSession.lang || 'fr';
-      await setSession(request.user_phone, 'rating', { requestId, providerId: provider.id, providerName: `${provider.first_name} ${provider.last_name}` }, userLang);
-      bot.sendMessage(request.user_phone,
-        t(userLang, 'rate_provider', { name: `${provider.first_name} ${provider.last_name}` }),
-        { parse_mode: 'Markdown' }
-      );
-    }
-    return;
+    return completeJob(chatId, text.split('_')[1], lang);
   }
 
   // ── STATE MACHINE ──
@@ -771,20 +779,27 @@ bot.on('message', async (msg) => {
       await bot.sendMessage(chatId, t(lang, 'searching'));
 
       const request = await saveRequest(String(chatId), session.data.category, text, session.data.address, session.data.lat, session.data.lng);
-      if (request) {
-        await setSession(chatId, 'waiting', { ...session.data, description: text, requestId: request.id }, lang);
-        const providers = await findAvailableProviders(session.data.category);
-        for (const p of providers) {
+      if (!request) {
+        await clearSession(chatId);
+        bot.sendMessage(chatId, t(lang, 'request_error'));
+        break;
+      }
+      await setSession(chatId, 'waiting', { ...session.data, description: text, requestId: request.id }, lang);
+      let found = await findProviders(session.data.category, request, 1);
+      if (found.length === 0) {
+        found = await findProviders(session.data.category, request, 2);
+        await supabase.from('requests').update({ search_stage: 2 }).eq('id', request.id);
+      }
+      if (found.length === 0) {
+        await supabase.from('requests').update({ status: 'expired', lat: null, lng: null }).eq('id', request.id);
+        await clearSession(chatId);
+        bot.sendMessage(chatId, t(lang, 'no_provider'), { parse_mode: 'Markdown' });
+      } else {
+        for (const p of found) {
           await supabase.from('providers').update({ total_requests: (p.total_requests || 0) + 1 }).eq('id', p.id);
         }
-        if (providers.length === 0) {
-          await clearSession(chatId);
-          bot.sendMessage(chatId, t(lang, 'no_provider'), { parse_mode: 'Markdown' });
-        } else {
-          await notifyProviders(providers, request, lang);
-          bot.sendMessage(chatId, t(lang, 'request_sent', { count: providers.length }), { parse_mode: 'Markdown' });
-          setRequestTimeout(chatId, request.id, lang);
-        }
+        await notifyProviders(found, request, lang);
+        bot.sendMessage(chatId, t(lang, 'request_sent', { count: found.length }), { parse_mode: 'Markdown' });
       }
       break;
 
@@ -874,6 +889,37 @@ bot.on('message', async (msg) => {
       }
       break;
 
+    case 'offer_price': {
+      if (['ANNULER', 'CANCEL'].includes(text.toUpperCase())) {
+        await clearSession(chatId);
+        return bot.sendMessage(chatId, t(lang, 'offer_cancel'));
+      }
+      const price = parseInt(text.replace(/[^\d]/g, ''), 10);
+      if (!price || price < 100 || price > 10000000) {
+        return bot.sendMessage(chatId, t(lang, 'offer_bad_price'), { parse_mode: 'Markdown' });
+      }
+      await setSession(chatId, 'offer_eta', { ...session.data, price }, lang);
+      return bot.sendMessage(chatId, t(lang, 'offer_ask_eta'), { parse_mode: 'Markdown' });
+    }
+
+    case 'offer_eta': {
+      if (['ANNULER', 'CANCEL'].includes(text.toUpperCase())) {
+        await clearSession(chatId);
+        return bot.sendMessage(chatId, t(lang, 'offer_cancel'));
+      }
+      const m = text.toLowerCase().match(/(\d+)\s*(h|heure|heures|hour|hours)?/);
+      const eta = m ? parseInt(m[1], 10) * (m[2] ? 60 : 1) : 0;
+      if (!eta || eta > 1440) {
+        return bot.sendMessage(chatId, t(lang, 'offer_bad_eta'), { parse_mode: 'Markdown' });
+      }
+      return submitOffer(chatId, { ...session.data, eta }, lang);
+    }
+
+    case 'share_phone':
+      await clearSession(chatId);
+      bot.sendMessage(chatId, t(lang, 'phone_skipped'), REMOVE_KEYBOARD);
+      break;
+
     case 'provider_register':
       await handleProviderRegistration(chatId, text, session, lang);
       break;
@@ -882,6 +928,183 @@ bot.on('message', async (msg) => {
       bot.sendMessage(chatId, t(lang, 'fallback'), { parse_mode: 'Markdown' });
   }
 });
+
+// ─────────────────────────────────────────
+// OFFERS: provider proposes price + arrival, customer chooses
+// ─────────────────────────────────────────
+
+const fmtPrice = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+function offerCaption(lang, p, o, km) {
+  const en = lang === 'en';
+  const name = cleanMd(`${p.first_name} ${p.last_name}`);
+  const biz = p.business_name ? `\n🏷️ ${cleanMd(p.business_name)}` : '';
+  const n = p.total_ratings || 0;
+  const rate = n > 0
+    ? `⭐ ${Number(p.rating).toFixed(1)} (${n} ${en ? (n > 1 ? 'reviews' : 'review') : 'avis'})`
+    : (en ? '🆕 New provider' : '🆕 Nouveau prestataire');
+  const dist = km != null ? `\n📏 ${en ? 'About' : 'À environ'} ${km < 10 ? km.toFixed(1) : Math.round(km)} km` : '';
+  return `🔔 *${en ? 'New offer' : 'Nouvelle offre'}*\n\n💼 *${name}*${biz}\n${rate}${dist}\n💰 *${fmtPrice(o.price)} FCFA*\n⏱️ ${en ? 'Arrives in ~' : 'Arrive dans ~'}${o.eta_min} min`;
+}
+
+async function startOffer(chatId, requestId, lang) {
+  const provider = await getProviderByTelegramId(chatId);
+  if (!provider || !provider.is_verified) return;
+  const { data: req } = await supabase.from('requests').select('status').eq('id', requestId).maybeSingle();
+  if (!req || req.status !== 'pending') return bot.sendMessage(chatId, t(lang, 'offer_closed'));
+  await setSession(chatId, 'offer_price', { requestId }, lang);
+  return bot.sendMessage(chatId, t(lang, 'offer_ask_price'), { parse_mode: 'Markdown' });
+}
+
+async function submitOffer(chatId, d, lang) {
+  const provider = await getProviderByTelegramId(chatId);
+  const { data: req } = await supabase.from('requests').select('*').eq('id', d.requestId).maybeSingle();
+  if (!provider || !req || req.status !== 'pending') {
+    await clearSession(chatId);
+    return bot.sendMessage(chatId, t(lang, 'offer_closed'));
+  }
+  const { data: offer, error } = await supabase.from('offers')
+    .upsert([{ request_id: req.id, provider_id: provider.id, price: d.price, eta_min: d.eta, status: 'sent' }], { onConflict: 'request_id,provider_id' })
+    .select().maybeSingle();
+  if (error || !offer) {
+    console.error('Save offer error:', JSON.stringify(error));
+    await clearSession(chatId);
+    return bot.sendMessage(chatId, t(lang, 'request_error'));
+  }
+  await clearSession(chatId);
+  await bot.sendMessage(chatId, t(lang, 'offer_sent'));
+
+  const custLang = (await getSession(req.user_phone)).lang || 'fr';
+  const km = (req.lat != null && isFresh(provider)) ? distanceKm(req.lat, req.lng, provider.lat, provider.lng) : null;
+  const caption = offerCaption(custLang, provider, offer, km);
+  const kb = { inline_keyboard: [[{ text: t(custLang, 'btn_pick'), callback_data: 'pick:' + offer.id }]] };
+  try {
+    if (provider.profile_photo) await bot.sendPhoto(req.user_phone, provider.profile_photo, { caption, parse_mode: 'Markdown', reply_markup: kb });
+    else await bot.sendMessage(req.user_phone, caption, { parse_mode: 'Markdown', reply_markup: kb });
+  } catch (e) {
+    console.error('Send offer card error:', e.message);
+    try { await bot.sendMessage(req.user_phone, caption.replace(/[*_`]/g, ''), { reply_markup: kb }); } catch (e2) { console.error(e2.message); }
+  }
+}
+
+async function pickOffer(chatId, offerId, lang, from) {
+  const { data: offer } = await supabase.from('offers').select('*').eq('id', offerId).maybeSingle();
+  if (!offer) return;
+  const { data: req } = await supabase.from('requests').select('*').eq('id', offer.request_id).maybeSingle();
+  if (!req || String(req.user_phone) !== String(chatId)) return;
+  const { data: upd } = await supabase.from('requests')
+    .update({ provider_id: offer.provider_id, status: 'accepted', accepted_at: new Date().toISOString() })
+    .eq('id', req.id).eq('status', 'pending').select();
+  if (!upd || !upd[0]) return bot.sendMessage(chatId, t(lang, 'offer_closed'));
+
+  await supabase.from('offers').update({ status: 'chosen' }).eq('id', offer.id);
+  const { data: others } = await supabase.from('offers').select('provider_id').eq('request_id', req.id).neq('id', offer.id);
+  await supabase.from('offers').update({ status: 'lost' }).eq('request_id', req.id).neq('id', offer.id);
+  if (others && others.length) {
+    const { data: ps } = await supabase.from('providers').select('telegram_chat_id').in('id', others.map(o => o.provider_id));
+    for (const p of ps || []) {
+      if (p.telegram_chat_id) bot.sendMessage(p.telegram_chat_id, t('fr', 'offer_lost')).catch(() => {});
+    }
+  }
+
+  const { data: provider } = await supabase.from('providers').select('*').eq('id', offer.provider_id).maybeSingle();
+  if (!provider) return;
+  await supabase.from('providers').update({ total_accepted: (provider.total_accepted || 0) + 1, is_available: false }).eq('id', provider.id);
+
+  // Exact pin goes only to the chosen provider
+  const mapLine = req.lat != null ? t('fr', 'map_line', { url: mapsLink(req.lat, req.lng) }) : '';
+  const who = from && from.username ? '@' + from.username : 'via Telegram';
+  if (provider.telegram_chat_id) {
+    bot.sendMessage(provider.telegram_chat_id,
+      t('fr', 'provider_accepted', {
+        phone: who,
+        address: req.address || 'À confirmer avec le client',
+        map_line: mapLine,
+        id: req.id
+      }) + `\n💰 ${fmtPrice(offer.price)} FCFA · ⏱️ ~${offer.eta_min} min`,
+      { parse_mode: 'Markdown', reply_markup: { inline_keyboard: [[{ text: t('fr', 'btn_done'), callback_data: 'done:' + req.id }]] } }
+    ).catch(e => console.error('Notify chosen provider error:', e.message));
+  }
+
+  await bot.sendMessage(chatId,
+    t(lang, 'provider_accepted_notify', {
+      name: cleanMd(`${provider.first_name} ${provider.last_name}`),
+      phone: provider.phone,
+      rating: provider.total_ratings > 0 ? Number(provider.rating).toFixed(1) : (lang === 'en' ? 'New' : 'Nouveau')
+    }),
+    { parse_mode: 'Markdown' }
+  );
+  await setSession(chatId, 'share_phone', { requestId: req.id }, lang);
+  await bot.sendMessage(chatId,
+    t(lang, 'ask_share_phone', { name: cleanMd(provider.first_name) }),
+    { reply_markup: { keyboard: [[{ text: t(lang, 'btn_share_phone'), request_contact: true }]], resize_keyboard: true, one_time_keyboard: true } }
+  );
+}
+
+async function completeJob(chatId, requestId, lang) {
+  const provider = await getProviderByTelegramId(chatId);
+  if (!provider) return;
+  const { data: request } = await supabase.from('requests').select('*').eq('id', requestId).maybeSingle();
+  if (!request || request.provider_id !== provider.id || request.status !== 'accepted') {
+    return bot.sendMessage(chatId, t(lang, 'offer_closed'));
+  }
+  // Job over: forget the customer's coordinates and number
+  const { error } = await supabase.from('requests')
+    .update({ status: 'completed', completed_at: new Date().toISOString(), lat: null, lng: null, customer_phone: null })
+    .eq('id', requestId);
+  if (error) { console.error('Complete job error:', JSON.stringify(error)); return bot.sendMessage(chatId, t(lang, 'request_error')); }
+  await supabase.from('providers').update({ is_available: true }).eq('id', provider.id);
+  bot.sendMessage(chatId, t(lang, 'job_done'));
+
+  const userSession = await getSession(request.user_phone);
+  const userLang = userSession.lang || 'fr';
+  const pname = cleanMd(`${provider.first_name} ${provider.last_name}`);
+  await setSession(request.user_phone, 'rating', { requestId, providerId: provider.id, providerName: pname }, userLang);
+  bot.sendMessage(request.user_phone, t(userLang, 'rate_provider', { name: pname }), { parse_mode: 'Markdown' }).catch(() => {});
+}
+
+bot.on('callback_query', async (q) => {
+  const chatId = q.message && q.message.chat.id;
+  if (!chatId) return;
+  bot.answerCallbackQuery(q.id).catch(() => {});
+  const [act, id] = String(q.data || '').split(':');
+  const lang = (await getSession(chatId)).lang || 'fr';
+  try {
+    if (act === 'skip') return bot.sendMessage(chatId, t(lang, 'declined'));
+    if (act === 'offer') return startOffer(chatId, id, lang);
+    if (act === 'pick') return pickOffer(chatId, id, lang, q.from);
+    if (act === 'done') return completeJob(chatId, id, lang);
+  } catch (e) { console.error('Callback error:', e); }
+});
+
+// Every minute: widen 5 km -> 10 km after 10 min, close silent requests after 20 min, everything after 60 min
+async function sweepRequests() {
+  try {
+    const { data: pend } = await supabase.from('requests').select('*').eq('status', 'pending');
+    for (const r of pend || []) {
+      const age = (Date.now() - parseTs(r.created_at)) / 60000;
+      const { count } = await supabase.from('offers').select('id', { count: 'exact', head: true }).eq('request_id', r.id);
+      const lang = (await getSession(r.user_phone)).lang || 'fr';
+      if (age >= 60 || (age >= 20 && !count)) {
+        await supabase.from('requests').update({ status: 'expired', lat: null, lng: null }).eq('id', r.id).eq('status', 'pending');
+        const s = await getSession(r.user_phone);
+        if (s.state === 'waiting') await clearSession(r.user_phone);
+        bot.sendMessage(r.user_phone, t(lang, 'timeout'), { parse_mode: 'Markdown' }).catch(() => {});
+      } else if (age >= 10 && (r.search_stage || 1) === 1 && !count) {
+        const { data: upd } = await supabase.from('requests').update({ search_stage: 2 }).eq('id', r.id).eq('search_stage', 1).select();
+        if (!upd || !upd[0]) continue;
+        const first = new Set((await findProviders(r.category, r, 1)).map(p => p.id));
+        const more = (await findProviders(r.category, r, 2)).filter(p => !first.has(p.id));
+        if (more.length) {
+          await notifyProviders(more, r, lang);
+          bot.sendMessage(r.user_phone, t(lang, 'widened')).catch(() => {});
+        }
+      }
+    }
+  } catch (e) { console.error('Sweep error:', e.message); }
+}
+setInterval(sweepRequests, 60 * 1000);
+setTimeout(sweepRequests, 30 * 1000);
 
 // ─────────────────────────────────────────
 // PROVIDER REGISTRATION
@@ -1004,7 +1227,7 @@ async function handleLocation(chatId, location, session, lang) {
   if (session.state === 'provider_location') {
     const { error } = await supabase
       .from('providers')
-      .update({ lat: location.lat, lng: location.lng })
+      .update({ lat: location.lat, lng: location.lng, location_updated_at: new Date().toISOString() })
       .eq('telegram_chat_id', String(chatId));
     if (error) console.error('Provider location error:', JSON.stringify(error));
     await setSession(chatId, 'idle', {}, lang);
